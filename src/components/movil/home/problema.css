@@ -86,6 +86,52 @@
 .h-problema-h2.is-in .h-prob-rot[data-fase='out'] .h-prob-w > span {
     animation: h-prob-sale 0.34s var(--ease-io) calc(var(--i, 0) * 25ms) both;
 }
+/* la caja roja: barre al entrar (y cada vez que cambia de "No" a "Atlas") y
+   se recoge hacia la derecha cuando sale */
+.h-prob-caja {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    padding-inline: 0.13em;
+    margin-inline: 0.01em;
+    color: var(--blanco);
+}
+.h-prob-caja::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0.1em 0 0.12em;
+    border-radius: 0.08em;
+    background: var(--rojo);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+.h-problema-h2.is-in .h-prob-caja::before {
+    animation: h-prob-barre 0.7s var(--ease-io) both;
+}
+.h-problema-h2.is-in .h-prob-caja[data-fase='out']::before {
+    transform-origin: 100% 50%;
+    animation: h-prob-recoge 0.34s var(--ease-io) both;
+}
+.h-problema-h2.is-in .h-prob-caja[data-fase='out'] .h-prob-w > span {
+    animation: h-prob-sale 0.34s var(--ease-io) both;
+}
+@keyframes h-prob-barre {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+@keyframes h-prob-recoge {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
 @keyframes h-prob-sube {
     from {
         translate: 0 112%;
@@ -103,6 +149,10 @@
     }
 }
 @media (prefers-reduced-motion: reduce) {
+    .h-problema-h2 .h-prob-caja::before {
+        transform: none;
+        animation: none;
+    }
     .h-prob-w > span,
     .h-problema-h2.is-in .h-prob-w > span {
         translate: none;

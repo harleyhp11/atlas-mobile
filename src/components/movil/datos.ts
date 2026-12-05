@@ -77,6 +77,8 @@ export const PROMESAS: Promesa[] = [
 export const PROBLEMA = {
     ceja: 'Lo que pierdes hoy',
     frases: ['te encuentran.', 'te compran.', 'te alcanza el día.'],
+    // el remate, despues de las tres: la caja roja pasa de "No" a "Atlas"
+    cierre: { caja: 'Atlas', resto: 'lo resuelve.' },
     // las tres juntas, para los titulares estaticos (laboratorio)
     titular: 'No te encuentran. No te compran. No te alcanza el día.',
     destacar: 'No',
