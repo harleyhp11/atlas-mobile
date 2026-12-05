@@ -38,7 +38,7 @@ export const CHIPS_CONFIANZA = ['Precio cerrado por escrito', 'Respuesta en meno
 export const CINTA_SERVICIOS = [
     'Chatbots',
     'Menús digitales',
-    'Sitios web',
+    'Páginas web',
     'Motion graphics',
     'Tarjetas de fidelización',
     'Software a medida',
@@ -157,8 +157,8 @@ export const SERVICIOS: Servicio[] = [
         escena: 'catalogo',
     },
     {
-        slug: 'sitio-web',
-        nombre: 'Sitio web',
+        slug: 'paginas-web',
+        nombre: 'Páginas web',
         corto: 'Web',
         texto: 'Páginas rápidas, con animaciones fluidas y una estructura pensada para que cada visita termine en contacto.',
         chips: ['5 a 7 páginas', 'Lista para Google', 'Correo con tu dominio', 'Animaciones'],

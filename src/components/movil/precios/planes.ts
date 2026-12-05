@@ -33,7 +33,7 @@ export type { Plan, TipoServicio };
    El escritorio NO cambia: sigue con sus cuatro planes de datos.ts.
 
    Software sale de alla tal cual; la Web corporativa tambien, pero en el
-   celular se llama «Sitio web» (pedido de Harley). Chatbots arranca en
+   celular se llama «Páginas web» (pedido de Harley). Chatbots arranca en
    S/ 900 (Harley) con el tope y el plazo de la Tienda, y Menús va con los
    de la Landing (Harley: «mantener los rangos viejos»); Motion y Tarjetas van «Se cotiza» hasta
    que haya montos. Los textos nuevos son [CONFIRMAR copy con Harley].
@@ -74,7 +74,7 @@ const PLANES_BASE: Omit<Plan, 'numero'>[] = [
         ],
         cta: 'Empezar mi menú',
     },
-    { ...WEB, nombre: 'Sitio web', coda: 'completo.' },
+    { ...WEB, nombre: 'Páginas web', coda: 'completas.' },
     {
         nombre: 'Motion graphics',
         coda: 'para tus redes.',
@@ -118,7 +118,7 @@ export const PLANES: Plan[] = PLANES_BASE.map((p, k) => ({
 export type SlugPlan =
     | 'chatbots'
     | 'menus-digitales'
-    | 'sitio-web'
+    | 'paginas-web'
     | 'motion-graphics'
     | 'tarjetas-de-fidelizacion'
     | 'software-a-medida';
@@ -273,11 +273,11 @@ export const DETALLES: Detalle[] = [
         pedido: 'menú',
     },
     {
-        slug: 'sitio-web',
+        slug: 'paginas-web',
         plan: PLANES[2],
         i: 2,
         corto: 'Web',
-        titulo: 'Sitio web',
+        titulo: 'Páginas web',
         material: 'grafito',
         fondo: { src: '/assets/movil/precios/fondos/web.webp', pos: '35% 50%' },
         foto: { src: '/assets/movil/negocios/inmobiliaria.webp', mini: '/assets/movil/negocios/inmobiliaria-mini.webp', w: 800, h: 1000, pos: '50% 30%' },
@@ -327,7 +327,7 @@ export const DETALLES: Detalle[] = [
             'Quieres explicar lo que haces en pocos segundos.',
         ],
         mejorOtro: [
-            { texto: '¿Necesitas una web a donde llevar a la gente?', a: 'sitio-web' },
+            { texto: '¿Necesitas una web a donde llevar a la gente?', a: 'paginas-web' },
             { texto: '¿Quieres responder al instante a quien te escribe?', a: 'chatbots' },
         ],
         incluye: [
@@ -399,7 +399,7 @@ export const DETALLES: Detalle[] = [
         ],
         mejorOtro: [
             { texto: '¿Solo quieres responder y agendar por WhatsApp?', a: 'chatbots' },
-            { texto: '¿Solo necesitas que te encuentren en Google?', a: 'sitio-web' },
+            { texto: '¿Solo necesitas que te encuentren en Google?', a: 'paginas-web' },
         ],
         incluye: [
             { icono: 'documento', explica: 'Antes de programar, dejamos por escrito qué se construye.' },
@@ -476,7 +476,7 @@ export const NECESIDADES: { id: SlugPlan | 'todos' | 'ayuda'; label: string }[] 
     { id: 'todos', label: 'Ver todos' },
     { id: 'chatbots', label: 'Pierdo ventas de noche' },
     { id: 'menus-digitales', label: 'Tengo carta o menú' },
-    { id: 'sitio-web', label: 'Quiero aparecer en Google' },
+    { id: 'paginas-web', label: 'Quiero aparecer en Google' },
     { id: 'motion-graphics', label: 'Quiero videos para redes' },
     { id: 'tarjetas-de-fidelizacion', label: 'Quiero que vuelvan' },
     { id: 'software-a-medida', label: 'Necesito un sistema' },

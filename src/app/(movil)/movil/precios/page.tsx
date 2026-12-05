@@ -26,7 +26,7 @@ const desde = rango(DETALLES[0].plan);
 
 export const metadata: Metadata = {
     title: 'Servicios',
-    description: `Servicios y precios de Atlas en soles: chatbots y automatizaciones${desde ? ` desde ${soles(desde.desde)}` : ''}, menús digitales, sitios web, motion graphics, tarjetas de fidelización y software a medida. Precio cerrado por escrito.`,
+    description: `Servicios y precios de Atlas en soles: chatbots y automatizaciones${desde ? ` desde ${soles(desde.desde)}` : ''}, menús digitales, páginas web, motion graphics, tarjetas de fidelización y software a medida. Precio cerrado por escrito.`,
     alternates: { canonical: '/servicios' },
 };
 

@@ -42,7 +42,7 @@ export function proxy(request: NextRequest) {
     if (PLANES_RETIRADOS.some((s) => ruta === `/servicios/${s}`)) {
         return NextResponse.redirect(new URL('/servicios', request.url), 307);
     }
-    // un plan que cambio de nombre (Web corporativa → Sitio web): a su slug nuevo
+    // un plan que cambio de nombre (Web corporativa → Páginas web): a su slug nuevo
     const nuevo = PLANES_RENOMBRADOS[ruta.replace(/^\/servicios\//, '')];
     if (nuevo && ruta.startsWith('/servicios/')) {
         return NextResponse.redirect(new URL(`/servicios/${nuevo}`, request.url), 308);

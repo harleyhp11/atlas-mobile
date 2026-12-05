@@ -28,15 +28,16 @@ export const PROYECTOS_MOVIL = ['workup', 'rego-premium', 'utopp', 'fluxa', 'per
 
 // los seis planes de /servicios con pagina de detalle (solo movil); el
 // orden es el de PLANES en components/movil/precios/planes.ts
-export const PLANES_MOVIL = ['chatbots', 'menus-digitales', 'sitio-web', 'motion-graphics', 'tarjetas-de-fidelizacion', 'software-a-medida'];
+export const PLANES_MOVIL = ['chatbots', 'menus-digitales', 'paginas-web', 'motion-graphics', 'tarjetas-de-fidelizacion', 'software-a-medida'];
 
 // planes que ya no estan (2026-12): sus enlaces viejos llevan a /servicios
 // en vez de un 404 (ver proxy.ts)
 export const PLANES_RETIRADOS = ['tienda-online', 'landing-page'];
 
-// planes que cambiaron de nombre (2026-12, «Web corporativa» → «Sitio web»):
+// planes que cambiaron de nombre (2026-12: «Web corporativa» → «Sitio web» →
+// «Páginas web»):
 // el enlace viejo lleva al nuevo (ver proxy.ts)
-export const PLANES_RENOMBRADOS: Record<string, string> = { 'web-corporativa': 'sitio-web' };
+export const PLANES_RENOMBRADOS: Record<string, string> = { 'web-corporativa': 'paginas-web', 'sitio-web': 'paginas-web' };
 
 export function rutaMovil(ruta: string): string | null {
     if (ruta === '/') return '/movil';

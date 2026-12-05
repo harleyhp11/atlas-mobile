@@ -75,7 +75,7 @@ export function PorDentro({ d }: { d: Detalle }) {
                     <div ref={escenario} className="pre-dt-esc-ui" data-escena={d.escena} data-plan={d.slug} aria-hidden="true">
                         {d.slug === 'menus-digitales' ? (
                             <MaquetaTienda run={run} soloMenu />
-                        ) : d.slug === 'sitio-web' ? (
+                        ) : d.slug === 'paginas-web' ? (
                             <MaquetaWeb run={run} />
                         ) : (
                             <Escena tipo={d.escena} tema="oscuro" run={run} />

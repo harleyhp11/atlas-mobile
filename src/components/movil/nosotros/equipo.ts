@@ -153,7 +153,7 @@ export const ETAPAS: { nombre: string; sub: string; quien: Id[]; extra?: string 
 
 export const PLAZOS = [
     ['Landing page', '7–10 días'],
-    ['Sitio web', '2–3 semanas'],
+    ['Páginas web', '2–3 semanas'],
     ['Software a medida', 'desde 4 semanas'],
 ] as const;
 
