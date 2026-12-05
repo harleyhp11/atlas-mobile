@@ -178,13 +178,22 @@
     flex: 0 1 360px;
     min-width: 0;
     border-radius: 999px;
+    overflow: hidden;
 }
+/* seis planes no entran: la pildora se desliza de lado y el plan abierto
+   queda centrado al cargar (SelCentrado.tsx) */
 .pre-dt-sel ul {
     display: flex;
     height: 44px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+.pre-dt-sel ul::-webkit-scrollbar {
+    display: none;
 }
 .pre-dt-sel li {
-    flex: 1 1 auto;
+    flex: 1 0 auto;
 }
 .pre-dt-sel a {
     position: relative;
@@ -517,9 +526,6 @@
 .pre-dt-esc-ui .afq-term {
     display: none;
 }
-
-/* ---- landing: tiene su propia maqueta, una landing completa (ver
-   MaquetaLanding.tsx y maqueta-landing.css) */
 
 /* ---- web: tiene su propia maqueta, una web completa (ver MaquetaWeb.tsx
    y maqueta-web.css) */

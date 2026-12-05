@@ -16,7 +16,9 @@ import type { Detalle } from '../planes';
    simplemente no aparecen. */
 
 export function Parecido({ d }: { d: Detalle }) {
-    const p = PROYECTOS.find((x) => x.slug === d.proyecto)!;
+    // sin proyecto parecido (Chatbots, Motion, Tarjetas), no hay seccion
+    const p = PROYECTOS.find((x) => x.slug === d.proyecto);
+    if (!p) return null;
     const chips = [p.etiqueta, p.estado?.texto].filter(Boolean) as string[];
     return (
         <section className="pre-dt-sec pre-dt-par-sec" data-tono="oscuro" aria-labelledby="parecido-t">

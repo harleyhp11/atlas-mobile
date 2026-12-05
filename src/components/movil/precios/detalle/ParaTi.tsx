@@ -2,7 +2,8 @@ import type { CSSProperties } from 'react';
 import { Flecha, WhatsApp } from '../../iconos';
 import { Titular } from '../../Titular';
 import { ListaCheck } from '../comun/ListaCheck';
-import { detalle, precioLeido, WSP_MAS40, type Detalle } from '../planes';
+import { whatsapp } from '../../datos';
+import { detalle, precioLeido, WSP_AYUDA, type Detalle } from '../planes';
 
 /* D3 · «¿Es para ti?»: antes de leer lo que incluye, la persona confirma que
    esta en el plan correcto. Tres señales de que si (checks que se van
@@ -11,8 +12,9 @@ import { detalle, precioLeido, WSP_MAS40, type Detalle } from '../planes';
    de la pagina para descubrir que buscaba otra cosa.
 
    La mini-etiqueta de cada enlace sale del plan de destino (la miniatura
-   redonda de su rubro, nombre corto y precio, de datos.ts). «Más de 40 productos» no tiene plan: va a WhatsApp
-   con su propio mensaje (WSP_MAS40). */
+   redonda de su rubro, nombre corto y precio). Una duda sin plan propio
+   (a: 'whatsapp') va a WhatsApp con su mensaje (msj) o, sin el, con el de
+   «ayúdame a elegir». */
 
 export function ParaTi({ d }: { d: Detalle }) {
     return (
@@ -33,7 +35,7 @@ export function ParaTi({ d }: { d: Detalle }) {
                         if (m.a === 'whatsapp') {
                             return (
                                 <li key={m.texto} data-rv style={estilo}>
-                                    <a href={WSP_MAS40} target="_blank" rel="noopener noreferrer">
+                                    <a href={m.msj ? whatsapp(m.msj) : WSP_AYUDA} target="_blank" rel="noopener noreferrer">
                                         <span className="pre-dt-otro-t">
                                             <span className="pre-dt-otro-q">{m.texto}</span>
                                             <small className="m-mono">

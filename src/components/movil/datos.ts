@@ -115,7 +115,7 @@ export const PERDIDAS: Perdida[] = [
     },
 ];
 
-export type EscenaServicio = 'navegador' | 'catalogo' | 'apps' | 'panel' | 'flujo';
+export type EscenaServicio = 'navegador' | 'catalogo' | 'apps' | 'panel' | 'flujo' | 'video' | 'sellos';
 
 export type Servicio = {
     slug: string;

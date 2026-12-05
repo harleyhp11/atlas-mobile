@@ -1,4 +1,5 @@
 import { DETALLES, type Detalle } from '../planes';
+import { SelCentrado } from './SelCentrado';
 import { Volver } from './Volver';
 
 /* D1 · El hero del detalle (refs 34 y 35): la foto del rubro a sangre, en
@@ -45,6 +46,7 @@ export function HeroPlan({ d }: { d: Detalle }) {
                             );
                         })}
                     </ul>
+                    <SelCentrado />
                 </nav>
             </div>
 

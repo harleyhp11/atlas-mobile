@@ -5,7 +5,6 @@ import { Escena } from '../../escenas/Escenas';
 import { Titular } from '../../Titular';
 import type { Detalle } from '../planes';
 import { Pausa, Reproducir } from './Iconos';
-import { MaquetaLanding } from './MaquetaLanding';
 import { MaquetaTienda } from './MaquetaTienda';
 import { MaquetaWeb } from './MaquetaWeb';
 
@@ -20,17 +19,17 @@ import { MaquetaWeb } from './MaquetaWeb';
    (data-escena): el panel del software necesita mas que el resto para que
    entren las barras de la semana.
 
-   La Landing tiene su propia maqueta (MaquetaLanding): una landing real
-   entera, del anuncio al contacto que te llega (pedido de Harley: la escena
-   del navegador quedaba simple), y la Web tambien (MaquetaWeb): una web
-   completa recorrida de Google al contacto. Tiendas online tambien
-   (MaquetaTienda): el menu digital y la tienda, uno tras otro. La pildora «$ next build» del FAQ se oculta: es jerga de
+   La Web tiene su propia maqueta (MaquetaWeb): una web completa recorrida
+   de Google al contacto. Menús digitales tambien (MaquetaTienda, la que
+   era de Tiendas online): la carta con QR y, despues, la tienda. Chatbots,
+   Motion y Tarjetas usan las escenas de escenas/Escenas.tsx (flujo, video
+   y sellos). La pildora «$ next build» del FAQ se oculta: es jerga de
    programador y tapaba la foto. Lleva SIEMPRE la pildora «Maqueta de ejemplo»: la
    del catalogo muestra precios de mentira («S/ 32») y en una pagina de
    precios se confundirian con los de verdad.
 
    Debajo, solo en Software, la hoja blanca de las piezas que podria tener
-   (ref 35): su escena es generica. En Tienda, Landing y Web la hoja
+   (ref 35): su escena es generica. En los demas planes la hoja
    repetia lo que su maqueta ya cuenta paso a paso (Harley: contenido
    repetido) y se quito. Las piezas son EJEMPLOS (lo dicen la pildora y la
    nota): el alcance real se define contigo. */
@@ -74,10 +73,8 @@ export function PorDentro({ d }: { d: Detalle }) {
                     no taparle nada */}
                 <figure className="pre-dt-esc" data-rv>
                     <div ref={escenario} className="pre-dt-esc-ui" data-escena={d.escena} data-plan={d.slug} aria-hidden="true">
-                        {d.slug === 'tienda-online' ? (
-                            <MaquetaTienda run={run} />
-                        ) : d.slug === 'landing-page' ? (
-                            <MaquetaLanding run={run} />
+                        {d.slug === 'menus-digitales' ? (
+                            <MaquetaTienda run={run} soloMenu />
                         ) : d.slug === 'web-corporativa' ? (
                             <MaquetaWeb run={run} />
                         ) : (

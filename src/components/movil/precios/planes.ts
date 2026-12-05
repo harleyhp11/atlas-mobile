@@ -27,15 +27,100 @@ import { ETAPAS, GARANTIAS } from '../nosotros/equipo';
 export { GRUPOS, LEYENDA_TIPO, NOTA_LEGAL, ETAPAS, GARANTIAS };
 export type { Plan, TipoServicio };
 
-/* Los mismos PLANES del escritorio, con `aMedida` resuelto. El tipo Plan lo
-   declara («solo el plan a medida»), pero ningun plan de datos.ts lo trae
-   puesto: Software solo dice precio "A medida". Aqui se deduce del precio
-   (sin rango «S/ x – y» = a medida), para que d.plan.aMedida funcione en
-   toda la pagina sin tocar el escritorio. Si alla lo ponen, manda lo suyo.
-   Precios, plazos e incluye siguen saliendo de alla, tal cual. */
-export const PLANES: Plan[] = PLANES_ESCRITORIO.map((p) => ({ ...p, aMedida: p.aMedida ?? rango(p) === null }));
+/* Los seis planes del celular (2026-12, pedido de Harley): Tienda online
+   pasa a «Chatbots y automatizaciones», Landing page a «Menús digitales
+   interactivos», y se suman «Motion graphics» y «Tarjetas de fidelización».
+   El escritorio NO cambia: sigue con sus cuatro planes de datos.ts.
 
-export type SlugPlan = 'tienda-online' | 'landing-page' | 'web-corporativa' | 'software-a-medida';
+   Web corporativa y Software salen de alla tal cual. Chatbots se queda con
+   el precio y el plazo de la Tienda, y Menús con los de la Landing (Harley:
+   «mantener los rangos viejos»); Motion y Tarjetas van «Se cotiza» hasta
+   que haya montos. Los textos nuevos son [CONFIRMAR copy con Harley].
+
+   `aMedida` se deduce del precio (sin rango «S/ x – y» = a medida). */
+const [TIENDA, LANDING, WEB, SOFTWARE] = PLANES_ESCRITORIO;
+
+const PLANES_BASE: Omit<Plan, 'numero'>[] = [
+    {
+        nombre: 'Chatbots',
+        coda: 'y automatizaciones.',
+        descripcion:
+            'Un asistente que responde tu WhatsApp al instante, de día y de noche. Toma pedidos, agenda citas y te pasa la conversación cuando hace falta una persona.',
+        precio: TIENDA.precio,
+        precioNota: 'Depende de cuántas tareas automatice.',
+        entrega: TIENDA.entrega,
+        incluye: [
+            'Responde tu WhatsApp las 24 horas',
+            'Entrenado con tus precios, horarios y preguntas frecuentes',
+            'Registra pedidos, reservas o citas por su cuenta',
+            'Te pasa la conversación cuando hace falta una persona',
+        ],
+        cta: 'Empezar mi chatbot',
+    },
+    {
+        nombre: 'Menús digitales',
+        coda: 'interactivos.',
+        descripcion:
+            'Tu carta con fotos y precios en el celular de tus clientes: la abren con un QR, eligen y te piden por WhatsApp con el pedido ya armado.',
+        precio: LANDING.precio,
+        precioNota: 'Depende del número de platos y del nivel de animación.',
+        entrega: LANDING.entrega,
+        incluye: [
+            'Carta con foto, precio y descripción de cada plato',
+            'Código QR listo para mesas, vitrina o empaques',
+            'Botón de pedido directo a tu WhatsApp',
+            'Capacitación para que edites precios y platos tú mismo',
+        ],
+        cta: 'Empezar mi menú',
+    },
+    WEB,
+    {
+        nombre: 'Motion graphics',
+        coda: 'para tus redes.',
+        descripcion:
+            'Videos animados con tu marca que detienen el scroll: para Reels, TikTok, tus anuncios o la portada de tu web.',
+        precio: 'Se cotiza',
+        precioNota: 'Depende de la duración y del estilo de animación.',
+        entrega: 'A coordinar',
+        incluye: [
+            'Guion y storyboard antes de animar',
+            'Animación con tu logo, colores y tipografías',
+            'Versiones para Reels, TikTok y YouTube',
+            'Música y voz en off',
+        ],
+        cta: 'Empezar mi video',
+    },
+    {
+        nombre: 'Tarjetas de fidelización',
+        coda: 'digitales.',
+        descripcion:
+            'Tu tarjeta de sellos ya no se pierde: vive en la billetera del celular de tu cliente, suma un sello en cada compra y le avisa cuando gana su premio.',
+        precio: 'Se cotiza',
+        precioNota: 'Depende de tus premios y de cuántos locales tengas.',
+        entrega: 'A coordinar',
+        incluye: [
+            'Tarjeta de sellos con tu marca en la billetera del celular',
+            'Tus clientes la agregan escaneando un QR',
+            'Sellas cada compra desde tu celular',
+            'Avisos de premios y promociones en su pantalla',
+        ],
+        cta: 'Empezar mi tarjeta',
+    },
+    SOFTWARE,
+];
+export const PLANES: Plan[] = PLANES_BASE.map((p, k) => ({
+    ...p,
+    numero: String(k + 1).padStart(2, '0'),
+    aMedida: p.aMedida ?? rango(p as Plan) === null,
+}));
+
+export type SlugPlan =
+    | 'chatbots'
+    | 'menus-digitales'
+    | 'web-corporativa'
+    | 'motion-graphics'
+    | 'tarjetas-de-fidelizacion'
+    | 'software-a-medida';
 export type Material = 'hueso' | 'niebla' | 'grafito' | 'carbon';
 export type IconoIncluye =
     | 'whatsapp'
@@ -51,7 +136,15 @@ export type IconoIncluye =
     | 'documento'
     | 'capas'
     | 'enchufe'
-    | 'salvavidas';
+    | 'salvavidas'
+    | 'calendario'
+    | 'persona'
+    | 'plato'
+    | 'paleta'
+    | 'nota'
+    | 'tarjeta'
+    | 'sello'
+    | 'campana';
 export type Detalle = {
     slug: SlugPlan;
     plan: Plan; // PLANES[i]
@@ -64,7 +157,8 @@ export type Detalle = {
     fondo: { src: string; pos: string };
     escena: EscenaServicio;
     paraTi: [string, string, string];
-    mejorOtro: { texto: string; a: SlugPlan | 'whatsapp' }[];
+    // 'whatsapp' = no hay plan para eso: abre WhatsApp con `msj`
+    mejorOtro: { texto: string; a: SlugPlan | 'whatsapp'; msj?: string }[];
     /* paralelo a plan.incluye: misma posicion, mismo item */
     incluye: {
         figura?: { antes?: string; valor: string; cuenta?: number; unidad?: string };
@@ -80,8 +174,10 @@ export type Detalle = {
         modulos?: { cabecera: string; partes: { t: string; d: string }[]; nota: string };
     };
     ejes: [string, string] | null; // extremos de la barra de rango (null = a medida)
-    proyecto: string; // slug de PROYECTOS (proyectos/proyectos.ts)
-    proyectoLinea: string;
+    // slug de PROYECTOS (proyectos/proyectos.ts). Sin proyecto parecido, la
+    // seccion «Algo parecido que hicimos» no sale
+    proyecto?: string;
+    proyectoLinea?: string;
     extras: string[]; // nombres EXACTOS de GRUPOS
     /* como se MUESTRA un extra en este plan, si su nombre de GRUPOS confunde
        aqui (el nombre exacto sigue siendo la clave) */
@@ -102,83 +198,78 @@ export const FRASES = {
 
 export const DETALLES: Detalle[] = [
     {
-        slug: 'tienda-online',
+        slug: 'chatbots',
         plan: PLANES[0],
         i: 0,
-        corto: 'Tienda',
-        titulo: 'Tiendas online y menús digitales',
+        corto: 'Chatbots',
+        titulo: 'Chatbots y automatizaciones',
         material: 'hueso',
         fondo: { src: '/assets/movil/precios/fondos/tienda.webp', pos: '50% 40%' },
+        // manos con el celular (CC0, WordPress Photo Directory, foto 225436)
+        foto: { src: '/assets/movil/precios/chatbots.webp', mini: '/assets/movil/precios/chatbots-mini.webp', w: 800, h: 1000, pos: '50% 55%' },
+        escena: 'flujo',
+        // [CONFIRMAR copy con Harley] (todo el plan es nuevo)
+        paraTi: [
+            'Te escriben de noche o en domingo y nadie contesta.',
+            'Respondes las mismas preguntas todos los días.',
+            'Anotas pedidos, reservas o citas a mano.',
+        ],
+        mejorOtro: [
+            { texto: '¿Quieres que vean tu carta con fotos y precios?', a: 'menus-digitales' },
+            { texto: '¿Necesitas un sistema completo para tu operación?', a: 'software-a-medida' },
+        ],
+        incluye: [
+            { figura: { valor: '24/7' }, explica: 'Nadie se queda sin respuesta, ni de noche ni en feriado.' },
+            { icono: 'documento', explica: 'Contesta con tus datos, no con respuestas genéricas.' },
+            { icono: 'calendario', explica: 'El pedido o la cita quedan anotados sin que muevas un dedo.' },
+            { icono: 'persona', explica: 'Si el cliente necesita a alguien, te avisa y tú sigues la conversación.' },
+        ],
+        dentro: {
+            titular: 'Responde, agenda y te avisa.',
+            destacar: 'avisa.',
+        },
+        ejes: ['Menos tareas', 'Más tareas'],
+        extras: ['Integraciones', 'Analítica y medición', 'Capacitación', 'Mantenimiento mensual'],
+        pedido: 'chatbot',
+    },
+    {
+        slug: 'menus-digitales',
+        plan: PLANES[1],
+        i: 1,
+        corto: 'Menús',
+        titulo: 'Menús digitales interactivos',
+        material: 'niebla',
+        fondo: { src: '/assets/movil/precios/fondos/landing.webp', pos: '68% 50%' },
         foto: { src: '/assets/movil/negocios/restaurante.webp', mini: '/assets/movil/negocios/restaurante-mini.webp', w: 800, h: 1000, pos: '50% 62%' },
         escena: 'catalogo',
-        // [CONFIRMAR copy con Harley] (paraTi, mejorOtro, incluye.explica, dentro, ejes, proyectoLinea, extras)
+        // [CONFIRMAR copy con Harley] (paraTi, mejorOtro, incluye.explica, ejes)
         paraTi: [
-            'Vendes por chat y mandas fotos y precios uno por uno.',
-            'Tu carta o tu catálogo tiene hasta 40 productos.',
+            'Tienes un restaurante, una cafetería o un local de comida.',
+            'Reimprimes la carta cada vez que cambia un precio.',
             'Quieres un QR para tus mesas, tu vitrina o tus empaques.',
         ],
         mejorOtro: [
-            { texto: '¿Tienes más de 40 productos?', a: 'whatsapp' },
-            { texto: '¿Quieres varias páginas y un blog?', a: 'web-corporativa' },
+            { texto: '¿Te escriben fuera de horario y nadie contesta?', a: 'chatbots' },
+            { texto: '¿Quieres que tus clientes vuelvan por un premio?', a: 'tarjetas-de-fidelizacion' },
         ],
         incluye: [
-            { figura: { antes: 'Hasta', valor: '40', cuenta: 40 }, explica: 'Tu cliente ve todo sin preguntarte por chat.' },
-            { icono: 'whatsapp', explica: 'El pedido te llega ya escrito. Tú solo confirmas.' },
+            { icono: 'plato', explica: 'Tu cliente ve todo sin preguntarte por chat.' },
             { icono: 'qr', explica: 'Lo escanean con la cámara y ven tu carta.' },
+            { icono: 'whatsapp', explica: 'El pedido te llega ya escrito. Tú solo confirmas.' },
             { icono: 'lapiz', explica: 'Cambias tus precios cuando quieras, sin esperar a nadie.' },
         ],
         dentro: {
             titular: 'Del QR a tu WhatsApp.',
             destacar: 'WhatsApp.',
         },
-        ejes: ['Menos productos', 'Más productos'],
+        ejes: ['Menos platos', 'Más platos'],
         proyecto: 'polleria-la-lena',
         proyectoLinea: 'Tiene la carta con pedido por WhatsApp, una página por local y la historia de la pollería.', // literal del resumen
         extras: ['E-commerce', 'Identidad visual', 'Hosting y dominio', 'Contenido y actualizaciones', 'Mantenimiento mensual'],
-        // en la pagina de «Tiendas online», «E-commerce» se lee como «la
-        // tienda misma» y parece que no la incluye: se dice lo que suma de
+        // «E-commerce» se leeria como algo que ya trae: se dice lo que suma de
         // verdad (cobrar en la web, no por WhatsApp) [CONFIRMAR copy con Harley]
         etiquetas: { 'E-commerce': 'Carrito y pago en línea' },
-        pedido: 'catálogo',
-    },
-    {
-        slug: 'landing-page',
-        plan: PLANES[1],
-        i: 1,
-        corto: 'Landing',
-        titulo: 'Landing page',
-        material: 'niebla',
-        fondo: { src: '/assets/movil/precios/fondos/landing.webp', pos: '68% 50%' },
-        // un estudio con «www.» y un boton START con su cursor en la pared: la
-        // landing es eso, un llamado a dar el paso. Foto CC0 de Rashed Hossain,
-        // WordPress Photo Directory (pedido de Harley: en vez de Machu Picchu)
-        foto: { src: '/assets/movil/precios/landing.webp', mini: '/assets/movil/precios/landing-mini.webp', w: 800, h: 1000, pos: '70% 45%' },
-        escena: 'navegador',
-        // [CONFIRMAR copy con Harley] (paraTi, mejorOtro, incluye.explica, dentro, ejes, extras)
-        paraTi: [
-            'Vas a hacer anuncios en Meta o Google y necesitas a dónde llevarlos.',
-            'Tienes una oferta, un servicio o un lanzamiento que contar.',
-            'Quieres saber cuántos entran y cuántos hacen clic.',
-        ],
-        mejorOtro: [
-            { texto: '¿Necesitas varias páginas y un blog?', a: 'web-corporativa' },
-            { texto: '¿Quieres mostrar productos y recibir pedidos?', a: 'tienda-online' },
-        ],
-        incluye: [
-            { icono: 'pluma', explica: 'No necesitas llegar con los textos: los escribimos.' },
-            { icono: 'sobre', explica: 'Cada contacto te llega directo al correo.' },
-            { icono: 'megafono', explica: 'Un solo mensaje y un solo paso, sin menús que distraigan.' },
-            { icono: 'grafico', explica: 'Sabes si tus anuncios están funcionando.' },
-        ],
-        dentro: {
-            titular: 'Una página, un objetivo.',
-            destacar: 'objetivo.',
-        },
-        ejes: ['Más corta y simple', 'Más larga y animada'],
-        proyecto: 'rego-premium',
-        proyectoLinea: 'La página recorre los espacios, las habitaciones, los servicios, las opiniones y la ubicación, y cierra en una reserva directa por WhatsApp.', // literal del resumen
-        extras: ['Identidad visual', 'Optimización de conversión', 'Integraciones', 'Hosting y dominio', 'Mantenimiento mensual'],
-        pedido: 'landing',
+        pedido: 'menú',
     },
     {
         slug: 'web-corporativa',
@@ -197,7 +288,7 @@ export const DETALLES: Detalle[] = [
             'Necesitas varias páginas: quiénes son, qué hacen y cómo contactarlos.',
         ],
         mejorOtro: [
-            { texto: '¿Es una sola oferta o una campaña con anuncios?', a: 'landing-page' },
+            { texto: '¿Solo quieres tu carta con QR y pedidos por WhatsApp?', a: 'menus-digitales' },
             { texto: '¿Necesitas reservas, pedidos o un panel interno?', a: 'software-a-medida' },
         ],
         incluye: [
@@ -217,9 +308,82 @@ export const DETALLES: Detalle[] = [
         pedido: 'web',
     },
     {
-        slug: 'software-a-medida',
+        slug: 'motion-graphics',
         plan: PLANES[3],
         i: 3,
+        corto: 'Motion',
+        titulo: 'Motion graphics',
+        material: 'carbon',
+        // estela de luz de noche (CC0, WordPress Photo Directory, foto 78868)
+        fondo: { src: '/assets/movil/precios/fondos/motion.webp', pos: '40% 50%' },
+        // camara sobre la mesa (CC0, WordPress Photo Directory, foto 144404)
+        foto: { src: '/assets/movil/precios/motion.webp', mini: '/assets/movil/precios/motion-mini.webp', w: 800, h: 1000, pos: '50% 60%' },
+        escena: 'video',
+        // [CONFIRMAR copy con Harley] (todo el plan es nuevo)
+        paraTi: [
+            'Publicas en redes y tus videos pasan desapercibidos.',
+            'Vas a lanzar un producto, una promo o una campaña.',
+            'Quieres explicar lo que haces en pocos segundos.',
+        ],
+        mejorOtro: [
+            { texto: '¿Necesitas una web a donde llevar a la gente?', a: 'web-corporativa' },
+            { texto: '¿Quieres responder al instante a quien te escribe?', a: 'chatbots' },
+        ],
+        incluye: [
+            { icono: 'pluma', explica: 'Apruebas la historia antes de que empecemos a animar.' },
+            { icono: 'paleta', explica: 'Se ve tuyo desde el primer segundo.' },
+            { figura: { valor: '3', unidad: 'formatos' }, explica: 'Vertical, cuadrado y horizontal, listos para subir.' },
+            { icono: 'nota', explica: 'Con sonido que acompaña y una voz que lo cuenta.' },
+        ],
+        dentro: {
+            titular: 'Del guion al video final.',
+            destacar: 'final.',
+        },
+        ejes: null,
+        extras: ['Identidad visual', 'Copy y jerarquía', 'Contenido y actualizaciones'],
+        etiquetas: { 'Copy y jerarquía': 'Guion y textos', 'Contenido y actualizaciones': 'Videos cada mes' },
+        pedido: 'video',
+    },
+    {
+        slug: 'tarjetas-de-fidelizacion',
+        plan: PLANES[4],
+        i: 4,
+        corto: 'Tarjetas',
+        titulo: 'Tarjetas de fidelización digital',
+        material: 'hueso',
+        // arquitectura en blanco y negro (CC0, WordPress Photo Directory, foto 1399)
+        fondo: { src: '/assets/movil/precios/fondos/fidelizacion.webp', pos: '50% 50%' },
+        // una cafeteria (CC0, WordPress Photo Directory, foto 210782)
+        foto: { src: '/assets/movil/precios/fidelizacion.webp', mini: '/assets/movil/precios/fidelizacion-mini.webp', w: 800, h: 1000, pos: '50% 50%' },
+        escena: 'sellos',
+        // [CONFIRMAR copy con Harley] (todo el plan es nuevo)
+        paraTi: [
+            'Tus clientes compran una vez y no vuelven.',
+            'Usas tarjetas de cartón que se pierden o se olvidan.',
+            'Quieres avisarles de tus promos sin llenarlos de mensajes.',
+        ],
+        mejorOtro: [
+            { texto: '¿Quieres que vean tu carta y te pidan por WhatsApp?', a: 'menus-digitales' },
+            { texto: '¿Necesitas llevar clientes, pedidos o stock en un sistema?', a: 'software-a-medida' },
+        ],
+        incluye: [
+            { icono: 'tarjeta', explica: 'No se pierde ni se olvida: va donde va su celular.' },
+            { icono: 'qr', explica: 'La guardan en un toque, sin descargar ninguna app.' },
+            { icono: 'sello', explica: 'Un toque en tu celular y el sello aparece en el suyo.' },
+            { icono: 'campana', explica: 'Les recuerdas que su premio los espera.' },
+        ],
+        dentro: {
+            titular: 'Cada compra suma un sello.',
+            destacar: 'sello.',
+        },
+        ejes: null,
+        extras: ['Identidad visual', 'Integraciones', 'Analítica y medición', 'Capacitación', 'Mantenimiento mensual'],
+        pedido: 'tarjeta',
+    },
+    {
+        slug: 'software-a-medida',
+        plan: PLANES[5],
+        i: 5,
         corto: 'Software',
         titulo: 'Software a medida',
         material: 'carbon',
@@ -233,7 +397,7 @@ export const DETALLES: Detalle[] = [
             'Quieres conectar las herramientas que ya usas.',
         ],
         mejorOtro: [
-            { texto: '¿Solo quieres mostrar tus productos y recibir pedidos por WhatsApp?', a: 'tienda-online' },
+            { texto: '¿Solo quieres responder y agendar por WhatsApp?', a: 'chatbots' },
             { texto: '¿Solo necesitas que te encuentren en Google?', a: 'web-corporativa' },
         ],
         incluye: [
@@ -254,8 +418,8 @@ export const DETALLES: Detalle[] = [
                     { t: 'Clientes', d: 'Tu cartera en orden, con su historial.' },
                     { t: 'Integraciones', d: 'Que tus herramientas se hablen entre sí.' },
                 ],
-                // [CONFIRMAR] que apps e IA se cotizan por esta via
-                nota: 'Lo definimos juntos en el diagnóstico inicial. ¿Una app o una automatización con IA? También se cotiza a medida.',
+                // [CONFIRMAR] que las apps se cotizan por esta via
+                nota: 'Lo definimos juntos en el diagnóstico inicial. ¿Una app? También se cotiza a medida.',
             },
         },
         ejes: null,
@@ -303,18 +467,18 @@ export function mensajePlan(d: Detalle, extras: string[] = []) {
 }
 export const wspPlan = (d: Detalle, extras: string[] = []) => whatsapp(mensajePlan(d, extras));
 export const MSJ_AYUDA = `${SALUDO} Vi sus precios y no sé qué plan me conviene. Mi negocio es: `;
-export const MSJ_MAS40 = `${SALUDO} Quiero una tienda online con más de 40 productos. Mi negocio es: `;
 export const WSP_AYUDA = whatsapp(MSJ_AYUDA);
-export const WSP_MAS40 = whatsapp(MSJ_MAS40);
 
 /* ---------------------------------------------------------------- lista */
 // [CONFIRMAR copy con Harley] etiquetas de los chips
 export const NECESIDADES: { id: SlugPlan | 'todos' | 'ayuda'; label: string }[] = [
     { id: 'todos', label: 'Ver todos' },
-    { id: 'tienda-online', label: 'Vendo por WhatsApp' }, // descripcion 01
-    { id: 'landing-page', label: 'Voy a hacer anuncios' }, // incluye[2] de 02
-    { id: 'web-corporativa', label: 'Quiero aparecer en Google' }, // descripcion 03
-    { id: 'software-a-medida', label: 'Necesito un sistema' }, // descripcion 04
+    { id: 'chatbots', label: 'Pierdo ventas de noche' },
+    { id: 'menus-digitales', label: 'Tengo carta o menú' },
+    { id: 'web-corporativa', label: 'Quiero aparecer en Google' },
+    { id: 'motion-graphics', label: 'Quiero videos para redes' },
+    { id: 'tarjetas-de-fidelizacion', label: 'Quiero que vuelvan' },
+    { id: 'software-a-medida', label: 'Necesito un sistema' },
     { id: 'ayuda', label: 'No sé cuál' },
 ];
 
@@ -327,7 +491,7 @@ export const PASOS: { t: string; d: string; etapas?: boolean }[] = [
     { t: 'Cinco etapas, con tu visto bueno.', d: FRASES.nadaSinVerlo, etapas: true },
 ];
 
-// [CONFIRMAR] que las dos aplican a los cuatro planes
+// [CONFIRMAR] que las dos aplican a los seis planes
 export const EN_TODOS = [GARANTIAS[2], GARANTIAS[3]]; // 30 dias de soporte · Todo tuyo
 
 /* ------------------------------------------- guardas (solo en desarrollo) */

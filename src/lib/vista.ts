@@ -26,9 +26,13 @@ export const CORTE_MOVIL = 1024;
    El proxy reescribe con esto. */
 export const PROYECTOS_MOVIL = ['workup', 'rego-premium', 'utopp', 'fluxa', 'peru-travel', 'polleria-la-lena', 'onefin', 'homy'];
 
-// los cuatro planes de /servicios con pagina de detalle (solo movil); el
-// orden es el de PLANES en (sitio)/servicios/datos.ts
-export const PLANES_MOVIL = ['tienda-online', 'landing-page', 'web-corporativa', 'software-a-medida'];
+// los seis planes de /servicios con pagina de detalle (solo movil); el
+// orden es el de PLANES en components/movil/precios/planes.ts
+export const PLANES_MOVIL = ['chatbots', 'menus-digitales', 'web-corporativa', 'motion-graphics', 'tarjetas-de-fidelizacion', 'software-a-medida'];
+
+// planes que ya no estan (2026-12): sus enlaces viejos llevan a /servicios
+// en vez de un 404 (ver proxy.ts)
+export const PLANES_RETIRADOS = ['tienda-online', 'landing-page'];
 
 export function rutaMovil(ruta: string): string | null {
     if (ruta === '/') return '/movil';

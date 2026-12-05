@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { Boton } from '../Boton';
 import { CHIPS_CONFIANZA } from '../datos';
 import { Llave, Reloj, Salvavidas, WhatsApp } from '../iconos';
@@ -32,7 +32,7 @@ import './planes.css';
    bloques, cada uno con UN titular (sin cejas ni numeros de seccion):
 
      1. «¿Qué necesita tu negocio?» (refs 30 y 33): chips en primera persona
-        y el bento con los 4 planes, enteros en una pantalla al llegar con la
+        y el bento con los 6 planes, enteros en una pantalla al llegar con la
         flecha de la intro. Un chip marca su plan («Para ti») y apaga los
         otros EN SU SITIO: nunca filtra ni reordena, para que nadie pierda
         de vista las opciones. Cada tarjeta lleva a /servicios/[slug].
@@ -174,6 +174,16 @@ function Comparador({ pestana, setPestana }: { pestana: number; setPestana: (i: 
     const lista = useRef<HTMLDivElement>(null);
     const toque = useRef<{ x: number; y: number; id: number } | null>(null);
     const n = DETALLES.length;
+
+    // la barra se desliza de lado: la pestaña activa queda centrada (solo la
+    // barra hace scroll, nunca la pagina)
+    useEffect(() => {
+        const l = lista.current;
+        const tab = l?.querySelectorAll<HTMLElement>('[role="tab"]')[pestana];
+        if (!l || !tab || l.scrollWidth <= l.clientWidth) return;
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        l.scrollTo({ left: tab.offsetLeft + tab.offsetWidth / 2 - l.clientWidth / 2, behavior: quieto ? 'auto' : 'smooth' });
+    }, [pestana]);
 
     const alTecla = (ev: KeyboardEvent<HTMLDivElement>) => {
         let i = pestana;

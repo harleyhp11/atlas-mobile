@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { rutaMovil } from '@/lib/vista';
+import { PLANES_RETIRADOS, rutaMovil } from '@/lib/vista';
 
 /* La home y los proyectos tienen dos arboles en la misma URL:
      · (sitio)/... — el escritorio de siempre, desde 1024 px;
@@ -38,6 +38,10 @@ const PLAN = /^\/servicios\/[^/]+$/;
 
 export function proxy(request: NextRequest) {
     const ruta = request.nextUrl.pathname;
+    // un plan que ya no existe (Tienda online, Landing page): a todos los planes
+    if (PLANES_RETIRADOS.some((s) => ruta === `/servicios/${s}`)) {
+        return NextResponse.redirect(new URL('/servicios', request.url), 307);
+    }
     const destino = rutaMovil(ruta);
     if (!destino) return NextResponse.next();
 

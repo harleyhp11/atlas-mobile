@@ -95,6 +95,69 @@ export const Capas = ({ className }: P) => (
 );
 
 /* boton de la maqueta (WCAG 2.2.2: lo que se mueve solo se puede parar) */
+/* los del 2026-12: Chatbots, Menús, Motion y Tarjetas */
+export const Calendario = ({ className }: P) => (
+    <Trazo className={className}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+        <path d="m9 15 2 2 4-4" />
+    </Trazo>
+);
+
+export const Persona = ({ className }: P) => (
+    <Trazo className={className}>
+        <circle cx="12" cy="8" r="3.8" />
+        <path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6" />
+    </Trazo>
+);
+
+export const Plato = ({ className }: P) => (
+    <Trazo className={className}>
+        <circle cx="12" cy="13" r="7.5" />
+        <circle cx="12" cy="13" r="4" />
+        <path d="M3 4.5v4a2 2 0 0 0 2 2M5 4.5v15M21 4.5c-1.7 0-2.5 1.6-2.5 4.5h2.5v10.5" />
+    </Trazo>
+);
+
+export const Paleta = ({ className }: P) => (
+    <Trazo className={className}>
+        <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.5-2.2-.6-1.4.2-2.8 1.8-2.8H17a3.5 3.5 0 0 0 3.5-3.5c0-4.7-3.8-8.5-8.5-8.5Z" />
+        <path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01" />
+    </Trazo>
+);
+
+export const Nota = ({ className }: P) => (
+    <Trazo className={className}>
+        <path d="M9 18V5.5l11-2V16" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
+    </Trazo>
+);
+
+export const Tarjeta = ({ className }: P) => (
+    <Trazo className={className}>
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+        <circle cx="8" cy="12" r="1.6" />
+        <circle cx="12" cy="12" r="1.6" />
+        <circle cx="16" cy="12" r="1.6" />
+    </Trazo>
+);
+
+export const Sello = ({ className }: P) => (
+    <Trazo className={className}>
+        <path d="M9.5 3.5h5l-1 6h-3z" />
+        <path d="M5 13.5c0-2.2 1.8-4 4-4h6c2.2 0 4 1.8 4 4v1.5H5z" />
+        <path d="M4.5 19h15" />
+    </Trazo>
+);
+
+export const Campana = ({ className }: P) => (
+    <Trazo className={className}>
+        <path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
+    </Trazo>
+);
+
 export const Pausa = ({ className }: P) => (
     <svg className={className} viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <rect x="4" y="3" width="2.6" height="10" rx="1" />
@@ -138,5 +201,21 @@ export function IconoIncluye({ nombre, className }: { nombre: NombreIcono; class
             return <Enchufe className={className} />;
         case 'salvavidas':
             return <Salvavidas className={className} />;
+        case 'calendario':
+            return <Calendario className={className} />;
+        case 'persona':
+            return <Persona className={className} />;
+        case 'plato':
+            return <Plato className={className} />;
+        case 'paleta':
+            return <Paleta className={className} />;
+        case 'nota':
+            return <Nota className={className} />;
+        case 'tarjeta':
+            return <Tarjeta className={className} />;
+        case 'sello':
+            return <Sello className={className} />;
+        case 'campana':
+            return <Campana className={className} />;
     }
 }

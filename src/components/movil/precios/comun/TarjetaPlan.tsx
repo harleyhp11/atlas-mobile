@@ -40,7 +40,10 @@ import './comun.css';
 // espacios en el guion, «7–10 días», como la cifra de «¿Cuándo está listo?»:
 // asi entra en una linea hasta en 360 px.
 const sinCorte = (s: string, junto = false) =>
-    s.replace(/ – /g, junto ? '–' : '\u00a0–\u00a0').replace(/ (días|semanas)/gi, '\u00a0$1');
+    s
+        .replace(/ – /g, junto ? '–' : '\u00a0–\u00a0')
+        .replace(/ (días|semanas)/gi, '\u00a0$1')
+        .replace(/^A /, 'A\u00a0'); // «A coordinar» tampoco se parte
 
 type Props = {
     d: Detalle;

@@ -12,8 +12,12 @@
    con esos numeros; si se mueve algo, hay que moverlas juntas).
    ===================================================================== */
 
-.pre-dt-esc-ui[data-plan="tienda-online"] {
-    height: 506px;
+.pre-dt-esc-ui[data-plan="menus-digitales"] {
+    height: 452px;
+}
+/* «Menús digitales»: solo el menu, sin el selector Menú / Tienda */
+.pre-mt[data-solo='menu'] .pre-mt-modo {
+    display: none;
 }
 
 .pre-mt {

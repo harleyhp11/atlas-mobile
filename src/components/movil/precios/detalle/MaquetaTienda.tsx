@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { WhatsApp } from '../../iconos';
 import { Contraste, type Par } from './Contraste';
 import './maqueta-tienda.css';
@@ -24,7 +26,10 @@ import './maqueta-tienda.css';
    ChrisEdwardsCE, maharjan2, Vishnu Chandra, binitagothe, Alina
    Kakshapati); los negocios, precios y mensajes son de EJEMPLO y la
    pildora «Maqueta de ejemplo» lo dice. Solo CSS con un reloj comun
-   (--ciclo); `run` lo pausa. Con movimiento reducido queda la carta. */
+   (--ciclo); `run` lo pausa. Con movimiento reducido queda la carta.
+
+   `soloMenu` (la ficha de «Menús digitales», 2026-12): sin el selector y
+   sin la tienda; al terminar el menu (48 % del reloj) vuelve al QR. */
 
 const F = '/assets/movil/precios/tienda/';
 
@@ -88,9 +93,28 @@ const QR = (() => {
     return d;
 })();
 
-export function MaquetaTienda({ run }: { run: boolean }) {
+const CICLO_MS = 20000;
+const FIN_MENU = 0.48;
+
+export function MaquetaTienda({ run, soloMenu = false }: { run: boolean; soloMenu?: boolean }) {
+    const raiz = useRef<HTMLDivElement>(null);
+
+    // solo el menu: cuando el reloj comun llega al final del menu, todas las
+    // animaciones del ciclo vuelven a 0 (las de otra duracion, como los
+    // pings, siguen a su ritmo)
+    useEffect(() => {
+        const el = raiz.current;
+        if (!soloMenu || !run || !el) return;
+        const id = window.setInterval(() => {
+            const delCiclo = el.getAnimations({ subtree: true }).filter((a) => a.effect?.getTiming().duration === CICLO_MS);
+            const t = Number(delCiclo[0]?.currentTime ?? 0) % CICLO_MS;
+            if (t >= CICLO_MS * FIN_MENU) delCiclo.forEach((a) => (a.currentTime = 0));
+        }, 100);
+        return () => window.clearInterval(id);
+    }, [soloMenu, run]);
+
     return (
-        <div className="pre-mt" data-run={run ? '' : undefined}>
+        <div ref={raiz} className="pre-mt" data-run={run ? '' : undefined} data-solo={soloMenu ? 'menu' : undefined}>
             {/* el selector: cambia solo de un caso al otro */}
             <div className="pre-mt-modo">
                 <span className="pre-mt-modo-ind" />

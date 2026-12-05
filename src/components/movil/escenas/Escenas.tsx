@@ -1,5 +1,6 @@
 'use client';
 
+import type { CSSProperties } from 'react';
 import type { EscenaServicio } from '../datos';
 import { Check, Estrella, WhatsApp } from '../iconos';
 import { UiPanelMovil, UiWebMovil } from './Reales';
@@ -49,6 +50,10 @@ export function Escena({ tipo, run, tema = 'oscuro' }: Props) {
             return <UiApps run={run} tema={tema} />;
         case 'flujo':
             return <UiFlujo run={run} tema={tema} />;
+        case 'video':
+            return <UiVideo run={run} tema={tema} />;
+        case 'sellos':
+            return <UiSellos run={run} tema={tema} />;
     }
 }
 
@@ -290,6 +295,141 @@ function UiFlujo({ run, tema }: Ui) {
                     <Check />
                 </small>
             </div>
+        </div>
+    );
+}
+
+/* =============================================================== VIDEO
+   Motion graphics: a la izquierda, el video vertical que se reproduce (una
+   promo de ejemplo: «Nueva / colección / −30 %» entrando con ritmo, un
+   subtitulo y la barra de avance); a la derecha, su linea de tiempo con el
+   cabezal que la recorre y los tres formatos. Al final, «Exportado». */
+
+const PISTAS = [
+    { n: 'Texto', clips: [[4, 30], [36, 30], [72, 24]] },
+    { n: 'Video', clips: [[0, 52], [54, 46]] },
+    { n: 'Audio', clips: [[0, 100]] },
+];
+
+function UiVideo({ run, tema }: Ui) {
+    return (
+        <div className={`mx-ui mx-vid${run ? '' : ' is-off'}`} data-tema={tema}>
+            <div className="mx-vid-tel">
+                <span className="mx-vid-fondo" />
+                <span className="mx-vid-red">Reels</span>
+                <span className="mx-vid-palabras">
+                    <b className="mx-vid-p mx-vid-p--1">Nueva</b>
+                    <b className="mx-vid-p mx-vid-p--2">colección</b>
+                    <b className="mx-vid-p mx-vid-p--3">−30 %</b>
+                </span>
+                <span className="mx-vid-sub">Solo este fin de semana</span>
+                <span className="mx-vid-barra">
+                    <i />
+                </span>
+            </div>
+
+            <div className="mx-vid-lado">
+                <span className="mx-vid-etq">Línea de tiempo</span>
+                <div className="mx-vid-linea">
+                    {PISTAS.map((p) => (
+                        <span key={p.n} className="mx-vid-pista">
+                            <small>{p.n}</small>
+                            <span className="mx-vid-clips">
+                                {p.clips.map(([x, w], k) => (
+                                    <i key={k} style={{ left: `${x}%`, width: `${w}%` } as CSSProperties}>
+                                        {p.n === 'Audio' && <span className="mx-vid-onda" />}
+                                    </i>
+                                ))}
+                            </span>
+                        </span>
+                    ))}
+                    <span className="mx-vid-cabezal" />
+                </div>
+                <span className="mx-vid-etq">Formatos</span>
+                <span className="mx-vid-formatos">
+                    <i className="mx-vid-f mx-vid-f--v">9:16</i>
+                    <i className="mx-vid-f mx-vid-f--c">1:1</i>
+                    <i className="mx-vid-f mx-vid-f--h">16:9</i>
+                </span>
+                <span className="mx-vid-listo">
+                    <Check /> Exportado en 4K
+                </span>
+            </div>
+        </div>
+    );
+}
+
+/* ============================================================== SELLOS
+   Tarjetas de fidelizacion: la tarjeta de sellos de una cafeteria de
+   ejemplo en la billetera del celular. Se suman sellos (6 → 9), llega el
+   aviso «Te falta 1», cae el ultimo y la tarjeta se vuelve el premio. Al
+   costado, como funciona en tres pasos. */
+
+const SELLOS = 10;
+const YA = 5; // los que la tarjeta ya traia
+
+function UiSellos({ run, tema }: Ui) {
+    return (
+        <div className={`mx-ui mx-sel${run ? '' : ' is-off'}`} data-tema={tema}>
+            <div className="mx-tel mx-sel-tel">
+                <div className="mx-tel-isla" />
+                <div className="mx-sel-pant">
+                    <span className="mx-sel-titulo">Billetera</span>
+                    <div className="mx-sel-pase">
+                        <span className="mx-sel-marca">
+                            <i />
+                            <b>Café Aurora</b>
+                        </span>
+                        <small>Tarjeta de sellos</small>
+                        <span className="mx-sel-grilla">
+                            {Array.from({ length: SELLOS }, (_, k) => (
+                                <i key={k} className={k < YA ? 'is-ya' : undefined}>
+                                    {k >= YA && <b className={`mx-sel-s mx-sel-s--${k - YA}`} />}
+                                </i>
+                            ))}
+                        </span>
+                        <span className="mx-sel-premio">
+                            <b>¡Café gratis!</b>
+                            <small>Muéstralo en caja</small>
+                        </span>
+                    </div>
+                    <span className="mx-sel-qr" aria-hidden="true">
+                        {Array.from({ length: 36 }, (_, k) => (
+                            <i key={k} style={{ opacity: (k * 7 + (k >> 2)) % 3 === 0 ? 0.15 : 1 }} />
+                        ))}
+                    </span>
+                </div>
+                <div className="mx-sel-aviso mx-sel-aviso--1">
+                    <i />
+                    <span>
+                        <b>Café Aurora</b>
+                        <small>Te falta 1 sello para tu café gratis</small>
+                    </span>
+                </div>
+                <div className="mx-sel-aviso mx-sel-aviso--2">
+                    <i />
+                    <span>
+                        <b>¡Ganaste un café! ☕</b>
+                        <small>Tu premio ya está en tu tarjeta</small>
+                    </span>
+                </div>
+            </div>
+
+            <ol className="mx-sel-pasos">
+                <li className="mx-sel-paso mx-sel-paso--1">
+                    <b>1</b>
+                    <span>Escanea el QR en caja</span>
+                </li>
+                <li className="mx-sel-paso mx-sel-paso--2">
+                    <b>2</b>
+                    <span>La guarda en su billetera</span>
+                </li>
+                <li className="mx-sel-paso mx-sel-paso--3">
+                    <b>3</b>
+                    <span>Suma un sello por compra</span>
+                </li>
+            </ol>
+            <span className="mx-sel-mas">+1 sello</span>
         </div>
     );
 }
