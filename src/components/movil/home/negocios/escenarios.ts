@@ -15,7 +15,7 @@ import { SERVICIOS, whatsapp } from '../../datos';
    Los precios son los de SERVICIOS: si cambian alla, cambian aqui.
 
    Rubros variados a proposito: Atlas no es agencia de hoteles ni de
-   restaurantes (brief), y cada escenario usa uno de los cinco servicios.
+   restaurantes (brief), y cada escenario muestra un servicio distinto.
 
    Fotos: Directorio de Fotos de WordPress, licencia CC0 (uso comercial
    libre, sin atribucion obligatoria). Recortadas a 4:5 y en webp.
@@ -86,7 +86,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Restaurante',
         tuyo: 'Tu restaurante',
         servicio: 'Menú digital',
-        precio: precio('ecommerce'),
+        precio: precio('menus-digitales'),
         metrica: { antes: { n: 0 }, despues: { n: 40 }, que: 'platos con foto y precio', chip: '0 → 40 platos' },
         antes: { estado: 'Tu carta: 12 fotos por chat', resumen: 'La carta va por chat, en 12 fotos sueltas.' },
         despues: { resumen: 'Carta digital por QR: el cliente arma su pedido y llega listo a tu WhatsApp.' },
@@ -101,7 +101,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Turismo',
         tuyo: 'Tu agencia de turismo',
         servicio: 'Web con reservas',
-        precio: precio('webs'),
+        precio: precio('web-corporativa'),
         metrica: { antes: { n: 10, u: 'h' }, despues: { n: 24, u: 'h' }, que: 'al día vendiendo tours', chip: '10 h → 24 h' },
         antes: { estado: 'Te escribieron de Madrid · sin respuesta', resumen: 'Son las 3:12 a. m. en Lima: la agencia está cerrada mientras en Madrid y Tokio es de día.' },
         despues: { resumen: 'La web toma reservas en español e inglés a cualquier hora: Machu Picchu, 2 personas, confirmada a las 3:12 a. m.' },
@@ -116,7 +116,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Gimnasio',
         tuyo: 'Tu gimnasio',
         servicio: 'App para socios',
-        precio: precio('apps'),
+        precio: 'Se cotiza',
         metrica: { antes: { n: 0, u: '%' }, despues: { n: 100, u: '%' }, que: 'de reservas sin pasar por tu chat', chip: '0 % → 100 %' },
         antes: { estado: '3 pagos pendientes', resumen: 'Las reservas se anotan en una lista de papel y no se sabe quién pagó.' },
         despues: { resumen: 'En la app cada socio reserva su cupo y paga: la clase de spinning se llena sola.' },
@@ -131,7 +131,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Inmobiliaria',
         tuyo: 'Tu inmobiliaria',
         servicio: 'Asistente con IA',
-        precio: precio('ia'),
+        precio: precio('chatbots'),
         metrica: { antes: { n: 3, u: 'h' }, despues: { n: 5, u: 's' }, que: 'para responder cada consulta', chip: '3 h → 5 s' },
         antes: { estado: 'Los respondes en 3 h', resumen: 'Se acumulan 27 mensajes sin leer de interesados en un departamento.' },
         despues: { resumen: 'El asistente con IA responde en segundos si tiene cochera y agenda la visita del sábado.' },
@@ -146,7 +146,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Distribuidora',
         tuyo: 'Tu distribuidora',
         servicio: 'Sistema a medida',
-        precio: precio('software'),
+        precio: precio('software-a-medida'),
         metrica: { antes: { n: 4 }, despues: { n: 30 }, que: 'reportes al mes', chip: '4 → 30 reportes' },
         antes: { estado: 'Buscando el stock en el Excel…', resumen: 'El stock está en un Excel con errores: stock_final_v3.' },
         despues: { resumen: 'Un panel en vivo con ventas, pedidos y una alerta de stock bajo antes de que se acabe.' },

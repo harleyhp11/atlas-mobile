@@ -13,7 +13,7 @@ import './servicios.css';
    El escenario tiene alto fijo, asi que montarlas no mueve nada. */
 const Escena = dynamic(() => import('./escenas/Escenas').then((m) => m.Escena), { ssr: false, loading: () => null });
 
-/* Los cinco servicios. Cada uno se abre SOLO al tocarlo —nunca con el
+/* Los seis servicios. Cada uno se abre SOLO al tocarlo —nunca con el
    scroll— y al abrirse monta su mini-interfaz, que arranca de cero cada vez.
 
    Variantes (la forma la pone el CSS de cada direccion):

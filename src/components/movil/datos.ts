@@ -30,13 +30,13 @@ export const SUBTITULO =
 export const CHIPS_CONFIANZA = ['Precio cerrado por escrito', 'Respuesta en menos de 24 h', 'Desde S/ 400'];
 
 export const CINTA_SERVICIOS = [
-    'Diseño web',
-    'Landing pages',
-    'E-commerce',
-    'Apps móviles',
+    'Chatbots',
+    'Menús digitales',
+    'Webs corporativas',
+    'Motion graphics',
+    'Tarjetas de fidelización',
     'Software a medida',
-    'IA & automatizaciones',
-    'Mantenimiento',
+    'Automatizaciones',
 ];
 
 export const CINTA_STACK = [
@@ -127,52 +127,66 @@ export type Servicio = {
     escena: EscenaServicio;
 };
 
+/* Los seis servicios, los MISMOS de /servicios (precios/planes.ts): mismo
+   orden, mismo slug y el precio de entrada de cada plan. Si cambian alla,
+   cambian aqui. */
 export const SERVICIOS: Servicio[] = [
     {
-        slug: 'webs',
-        nombre: 'Webs y landing pages',
-        corto: 'Webs',
-        texto: 'Páginas rápidas, con animaciones fluidas y una estructura pensada para que cada visita termine en contacto.',
-        chips: ['Landing pages', 'Webs corporativas', 'SEO', 'Animaciones'],
-        precio: 'Desde S/ 600',
-        escena: 'navegador',
+        slug: 'chatbots',
+        nombre: 'Chatbots y automatizaciones',
+        corto: 'Chatbots',
+        // [CONFIRMAR copy con Harley]
+        texto: 'Un asistente que responde tu WhatsApp al instante, de día y de noche: toma pedidos, agenda citas y hace por ti el trabajo repetitivo.',
+        chips: ['WhatsApp 24/7', 'Pedidos y citas', 'Integraciones', 'Reportes automáticos'],
+        precio: 'Desde S/ 400',
+        escena: 'flujo',
     },
     {
-        slug: 'ecommerce',
-        nombre: 'E-commerce y menús digitales',
-        corto: 'E-commerce',
-        texto: 'Deja de mandar fotos sueltas y listas de precios por chat. Tus clientes ven todo en un enlace y te escriben con el pedido ya armado.',
-        chips: ['Catálogo', 'Pedido por WhatsApp', 'Código QR', 'Pasarela de pago'],
-        precio: 'Desde S/ 400',
+        slug: 'menus-digitales',
+        nombre: 'Menús digitales interactivos',
+        corto: 'Menús',
+        texto: 'Deja de mandar fotos sueltas y listas de precios por chat. Tus clientes abren tu carta con un QR y te escriben con el pedido ya armado.',
+        chips: ['Carta con fotos', 'Código QR', 'Pedido por WhatsApp', 'Lo editas tú'],
+        precio: 'Desde S/ 600',
         escena: 'catalogo',
     },
     {
-        slug: 'apps',
-        nombre: 'Apps web y móviles',
-        corto: 'Apps',
-        texto: 'Experiencias intuitivas para iOS y Android, desde el prototipo interactivo hasta la versión lista para publicar.',
-        chips: ['iOS & Android', 'Prototipo en Figma', 'Apps web'],
-        precio: 'Se cotiza',
-        escena: 'apps',
+        slug: 'web-corporativa',
+        nombre: 'Web corporativa',
+        corto: 'Web',
+        texto: 'Páginas rápidas, con animaciones fluidas y una estructura pensada para que cada visita termine en contacto.',
+        chips: ['5 a 7 páginas', 'Lista para Google', 'Correo con tu dominio', 'Animaciones'],
+        precio: 'Desde S/ 900',
+        escena: 'navegador',
     },
     {
-        slug: 'software',
+        slug: 'motion-graphics',
+        nombre: 'Motion graphics',
+        corto: 'Motion',
+        // [CONFIRMAR copy con Harley]
+        texto: 'Videos animados con tu marca que detienen el scroll: para Reels, TikTok, tus anuncios o la portada de tu web.',
+        chips: ['Guion y storyboard', 'Con tu marca', 'Reels y TikTok', 'Música y voz'],
+        precio: 'Se cotiza',
+        escena: 'video',
+    },
+    {
+        slug: 'tarjetas-de-fidelizacion',
+        nombre: 'Tarjetas de fidelización digital',
+        corto: 'Tarjetas',
+        // [CONFIRMAR copy con Harley]
+        texto: 'Tu tarjeta de sellos ya no se pierde: vive en el celular de tu cliente, suma un sello en cada compra y le avisa cuando gana su premio.',
+        chips: ['En la billetera del celular', 'Se agrega con un QR', 'Sellas desde tu celular', 'Avisos de premios'],
+        precio: 'Se cotiza',
+        escena: 'sellos',
+    },
+    {
+        slug: 'software-a-medida',
         nombre: 'Software a medida',
         corto: 'Software',
         texto: 'Plataformas que ordenan tu operación: paneles, reservas, pedidos o gestión interna, construidos según cómo trabaja tu equipo.',
         chips: ['Dashboards', 'Reservas', 'CRM', 'Integraciones'],
         precio: 'Desde 4 semanas',
         escena: 'panel',
-    },
-    {
-        slug: 'ia',
-        nombre: 'IA y automatizaciones',
-        corto: 'IA',
-        // [CONFIRMAR copy con Harley]
-        texto: 'Agentes y flujos que hacen el trabajo repetitivo por ti: responden consultas, procesan información y conectan tus herramientas sin intervención manual.',
-        chips: ['Chatbots y agentes', 'Automatización de procesos', 'Integraciones', 'Reportes automáticos'],
-        precio: 'Se cotiza',
-        escena: 'flujo',
     },
 ];
 

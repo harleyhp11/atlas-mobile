@@ -181,6 +181,9 @@
     --tx2: rgba(255, 255, 255, 0.74);
     --ln: rgba(255, 255, 255, 0.18);
 }
+.m-srv--filas .m-srv-item--5 {
+    --fila: var(--niebla);
+}
 .m-srv--filas .m-srv-btn {
     min-height: 68px;
     padding: 0 12px 0 16px;
