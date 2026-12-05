@@ -23,11 +23,17 @@
        cortado de la intro. Al bajar, la cabecera se esconde: basta un aire
        chico arriba y el bento entra casi entero en la primera pantalla. */
     scroll-margin-top: calc(-1 * (var(--cab) + 12px));
+    /* sube encima de la entrada como una hoja (parallax de IntroPrecios):
+       fondo opaco, por delante y con la sombra de su borde de arriba */
+    position: relative;
+    z-index: 1;
     padding-top: 36px;
     padding-bottom: 64px;
     overflow-x: clip;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
     /* al final se funde con el negro del pie (el body es #000; .pre, #0a0a0b) */
-    background: linear-gradient(180deg, transparent calc(100% - 180px), var(--negro));
+    background: linear-gradient(180deg, #0a0a0b calc(100% - 180px), var(--negro));
 }
 
 /* ---- los titulares de los cuatro bloques */

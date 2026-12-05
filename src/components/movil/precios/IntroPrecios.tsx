@@ -33,7 +33,15 @@ import './precios.css';
    gris oscuro de espera. Cada video solo corre mientras su tarjeta se ve.
 
    three.js entra con import() recien en esta pagina. Con movimiento
-   reducido, o sin WebGL, queda el titular quieto y no se bloquea nada. */
+   reducido, o sin WebGL, queda el titular quieto y no se bloquea nada.
+
+   Despues (2026-12, pedido de Harley): cuando termina y ya se vio la cinta
+   «PLANES / Y PRECIOS» (ESPERA), la pagina se desliza sola hasta #planes
+   («¿Qué necesita tu negocio?» y las tarjetas). El deslizamiento es en
+   parallax: la entrada se queda atras a medio paso, se achica y se apaga,
+   y la seccion de planes sube encima como una hoja (planes.css). El
+   parallax tambien acompaña el scroll con el dedo. Si la persona toca,
+   desliza o usa el teclado antes, no se la arrastra a ningun lado. */
 
 const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/';
 const WORK = [
@@ -49,6 +57,8 @@ const WORK = [
 
 const DURA = 4500; // ms de la entrada completa (p de 0 a 1); Harley la pidio mas rapida dos veces
 const LIBRE = 0.86; // desde aqui la grilla ya esta quieta: se suelta el scroll
+const ESPERA = 2000; // ms con la cinta a la vista antes de deslizar a #planes
+const DESLIZA = 1500; // ms del deslizamiento hasta #planes
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -76,6 +86,68 @@ export function IntroPrecios() {
     const lienzo = useRef<HTMLCanvasElement>(null);
     const saltar = useRef<() => void>(() => {});
     const [estado, setEstado] = useState<Estado>('corre');
+    // false si se llego con la pagina ya bajada, a #planes o volviendo atras:
+    // ahi no se desliza sola
+    const autoOk = useRef(true);
+
+    /* parallax: mientras la pagina baja, la entrada se queda atras a medio
+       paso, se achica y se apaga; la seccion de planes sube encima */
+    useEffect(() => {
+        const el = caja.current;
+        if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let pedido = false;
+        const pintar = () => {
+            pedido = false;
+            const h = el.offsetHeight || 1;
+            const y = Math.min(Math.max(scrollY, 0), h);
+            const k = y / h;
+            el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.55).toFixed(1)}px, 0) scale(${(1 - 0.08 * k).toFixed(4)})` : '';
+            el.style.opacity = y > 0 ? (1 - 0.85 * k).toFixed(3) : '';
+        };
+        const alScroll = () => {
+            if (!pedido) {
+                pedido = true;
+                requestAnimationFrame(pintar);
+            }
+        };
+        pintar();
+        addEventListener('scroll', alScroll, { passive: true });
+        return () => removeEventListener('scroll', alScroll);
+    }, []);
+
+    /* al terminar la entrada: un respiro con la cinta y la pagina baja sola
+       hasta #planes; cualquier toque, rueda o tecla lo cancela */
+    useEffect(() => {
+        if (estado !== 'listo' || !autoOk.current) return;
+        let cancelado = false;
+        let raf = 0;
+        const cancelar = () => {
+            cancelado = true;
+            cancelAnimationFrame(raf);
+        };
+        const eventos = ['touchstart', 'wheel', 'keydown', 'pointerdown'] as const;
+        eventos.forEach((ev) => addEventListener(ev, cancelar, { passive: true }));
+        const t = window.setTimeout(() => {
+            const pl = document.getElementById('planes');
+            if (cancelado || !pl || scrollY > 40) return;
+            const desde = scrollY;
+            const hasta = pl.getBoundingClientRect().top + scrollY;
+            const t0 = performance.now();
+            const paso = (ahora: number) => {
+                if (cancelado) return;
+                const x = Math.min(1, (ahora - t0) / DESLIZA);
+                const e = x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+                scrollTo({ top: desde + (hasta - desde) * e, behavior: 'instant' });
+                if (x < 1) raf = requestAnimationFrame(paso);
+            };
+            raf = requestAnimationFrame(paso);
+        }, ESPERA);
+        return () => {
+            window.clearTimeout(t);
+            cancelar();
+            eventos.forEach((ev) => removeEventListener(ev, cancelar));
+        };
+    }, [estado]);
 
     useEffect(() => {
         const intro = caja.current;
@@ -118,6 +190,7 @@ export function IntroPrecios() {
         // un detalle: directo al final, sin bloquear el scroll
         const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
         const yaBajado = scrollY > 40 || location.hash === '#planes' || nav?.type === 'back_forward';
+        autoOk.current = !yaBajado;
         if (yaBajado) {
             t0 = performance.now() - DURA;
             target = p = 1;
