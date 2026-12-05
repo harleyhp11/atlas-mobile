@@ -41,7 +41,12 @@ import './precios.css';
    parallax: la entrada se queda atras a medio paso, se achica y se apaga,
    y la seccion de planes sube encima como una hoja (planes.css). El
    parallax tambien acompaña el scroll con el dedo. Si la persona toca,
-   desliza o usa el teclado antes, no se la arrastra a ningun lado. */
+   desliza o usa el teclado antes, no se la arrastra a ningun lado.
+
+   Y una vez que se llega a los planes, la entrada se va para siempre
+   (data-fuera): queda solo un respiro del alto de la cabecera, el scroll
+   se compensa en el mismo cuadro (nada salta) y ya no se puede volver a
+   subir a ver los videos. El h1 sigue en la pagina, solo para lectores. */
 
 const R2 = 'https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/';
 const WORK = [
@@ -61,6 +66,8 @@ const ESPERA = 2000; // ms con la cinta a la vista antes de deslizar a #planes
 const DESLIZA = 1500; // ms del deslizamiento hasta #planes
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+// el alto de la cabecera + 12 (--cab, movil.css): lo que queda de la entrada plegada
+const espacioCabecera = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cab')) || 68) + 12;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 const out = (t: number) => 1 - (1 - t) ** 3;
@@ -91,14 +98,52 @@ export function IntroPrecios() {
     const autoOk = useRef(true);
 
     /* parallax: mientras la pagina baja, la entrada se queda atras a medio
-       paso, se achica y se apaga; la seccion de planes sube encima */
+       paso, se achica y se apaga; la seccion de planes sube encima. Al
+       llegar a los planes, la entrada se pliega (ver arriba) */
     useEffect(() => {
         const el = caja.current;
-        if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!el) return;
+        const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
         let pedido = false;
+        // si se suelta el scroll pasada la mitad de la entrada, termina de
+        // bajar solo hasta los planes (y ahi se pliega); un toque lo corta
+        let espera = 0;
+        let rafIman = 0;
+        const soltarIman = () => cancelAnimationFrame(rafIman);
+        const iman = () => {
+            const h = el.offsetHeight || 1;
+            const fin = h - espacioCabecera();
+            const desde = scrollY;
+            if ('fuera' in el.dataset || desde < h * 0.35 || desde >= fin) return;
+            const t0 = performance.now();
+            const dura = quieto ? 0 : 420;
+            const paso = (ahora: number) => {
+                if ('fuera' in el.dataset) return; // ya se plego: no empujar mas
+                const x = dura ? Math.min(1, (ahora - t0) / dura) : 1;
+                const e = 1 - (1 - x) ** 3;
+                scrollTo({ top: desde + (fin - desde) * e, behavior: 'instant' });
+                if (x < 1) rafIman = requestAnimationFrame(paso);
+            };
+            rafIman = requestAnimationFrame(paso);
+        };
         const pintar = () => {
             pedido = false;
+            if ('fuera' in el.dataset) return;
             const h = el.offsetHeight || 1;
+            const aire = espacioCabecera();
+            if (scrollY >= h - aire) {
+                const y = scrollY;
+                el.dataset.fuera = '';
+                el.style.transform = '';
+                el.style.opacity = '';
+                // lo plegado (h − aire) se descuenta del scroll: los planes no
+                // se mueven. Si quedaria apenas bajo la cabecera (se llego con
+                // #planes), arriba del todo
+                const nuevo = y - (h - aire);
+                scrollTo({ top: nuevo <= aire + 1 ? 0 : nuevo, behavior: 'instant' });
+                return;
+            }
+            if (quieto) return;
             const y = Math.min(Math.max(scrollY, 0), h);
             const k = y / h;
             el.style.transform = y > 0 ? `translate3d(0, ${(y * 0.55).toFixed(1)}px, 0) scale(${(1 - 0.08 * k).toFixed(4)})` : '';
@@ -109,10 +154,20 @@ export function IntroPrecios() {
                 pedido = true;
                 requestAnimationFrame(pintar);
             }
+            window.clearTimeout(espera);
+            espera = window.setTimeout(iman, 200);
         };
         pintar();
         addEventListener('scroll', alScroll, { passive: true });
-        return () => removeEventListener('scroll', alScroll);
+        addEventListener('touchstart', soltarIman, { passive: true });
+        addEventListener('wheel', soltarIman, { passive: true });
+        return () => {
+            window.clearTimeout(espera);
+            soltarIman();
+            removeEventListener('scroll', alScroll);
+            removeEventListener('touchstart', soltarIman);
+            removeEventListener('wheel', soltarIman);
+        };
     }, []);
 
     /* al terminar la entrada: un respiro con la cinta y la pagina baja sola
@@ -131,10 +186,14 @@ export function IntroPrecios() {
             const pl = document.getElementById('planes');
             if (cancelado || !pl || scrollY > 40) return;
             const desde = scrollY;
-            const hasta = pl.getBoundingClientRect().top + scrollY;
+            // los planes quedan justo bajo la cabecera: al plegarse la
+            // entrada, el scroll vuelve a 0 sin que nada se mueva
+            const hasta = pl.getBoundingClientRect().top + scrollY - espacioCabecera();
             const t0 = performance.now();
             const paso = (ahora: number) => {
-                if (cancelado) return;
+                // cancelado, o la entrada ya se plego (puede pasar un cuadro
+                // antes del final): no empujar mas el scroll
+                if (cancelado || (caja.current && 'fuera' in caja.current.dataset)) return;
                 const x = Math.min(1, (ahora - t0) / DESLIZA);
                 const e = x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
                 scrollTo({ top: desde + (hasta - desde) * e, behavior: 'instant' });
@@ -268,7 +327,9 @@ export function IntroPrecios() {
             if (!enPantalla) pausar3d();
             pedir();
         });
-        io.observe(intro);
+        // el lienzo y no la caja: plegada la entrada, el lienzo se oculta y
+        // el 3D deja de pintar aunque la franja de arriba siga en pantalla
+        io.observe(canvas);
         const alResize = () => {
             resize3d();
             pedir();

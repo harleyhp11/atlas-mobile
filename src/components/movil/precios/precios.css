@@ -19,6 +19,32 @@
     overflow: hidden;
     background: #0a0a0b;
 }
+/* plegada para siempre al llegar a los planes (IntroPrecios): solo el
+   respiro bajo la cabecera; el h1 queda para lectores de pantalla */
+.pre-intro[data-fuera] {
+    height: calc(var(--cab) + 12px);
+}
+.pre-intro[data-fuera] > :not(.pre-h1) {
+    display: none;
+}
+/* el plegado compensa el scroll a mano (Safari no tiene scroll anchoring):
+   el de Chrome se apaga para que no ajuste dos veces */
+html:has(.pre-intro) {
+    overflow-anchor: none;
+}
+/* plegada, el ancla #planes ya no necesita su margen negativo: con el
+   scroll-padding de html (cab + 12) cae arriba del todo, bajo la cabecera */
+.pre-intro[data-fuera] + .pre-pl {
+    scroll-margin-top: 0;
+}
+.pre-intro[data-fuera] .pre-h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
 
 /* ---- el titular: dos lineas que se cruzan como dos trenes */
 .pre-h1 {

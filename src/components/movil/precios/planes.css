@@ -53,8 +53,9 @@
 .pre-pl-chips {
     position: relative; /* offsetParent de los chips, para centrarlos */
     display: flex;
-    gap: 8px;
-    margin: 10px calc(-1 * var(--g)) -4px;
+    gap: 7px;
+    /* aire entre «¿Qué necesita tu negocio?» y los chips (pedido de Harley) */
+    margin: 22px calc(-1 * var(--g)) -4px;
     padding: 4px var(--g);
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -76,12 +77,12 @@
 .pre-pl-chip {
     flex: none;
     scroll-snap-align: start;
-    height: 36px;
-    padding: 0 14px;
+    height: 32px;
+    padding: 0 12px;
     border-radius: 999px;
     background: rgba(244, 241, 234, 0.08);
     color: var(--t2);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: -0.005em;
     white-space: nowrap;
