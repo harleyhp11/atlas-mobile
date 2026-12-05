@@ -1,6 +1,7 @@
 import { GRUPOS, LEYENDA_TIPO, NOTA_LEGAL, PLANES as PLANES_ESCRITORIO, type Plan, type TipoServicio } from '@/app/(sitio)/servicios/datos';
 import { PLANES_MOVIL } from '@/lib/vista';
 import { PRECIO_ENTRADA, whatsapp, type EscenaServicio } from '../datos';
+import { cifra, PEN, rangoLeido, rangoMensaje, type Estado } from '../moneda/moneda';
 import { ETAPAS, GARANTIAS } from '../nosotros/equipo';
 
 /* Los datos de /servicios en el movil: la lista (#planes) y el detalle de cada
@@ -448,9 +449,16 @@ export function plazo(plan: Plan) {
     const m = /^(Desde\s+)?(\d+(?:\s*–\s*\d+)?)\s+(\S.*)$/.exec(plan.entrega);
     return m ? { antes: m[1]?.trim(), cifra: m[2], unidad: m[3] } : null; // "A coordinar" → null
 }
-export const precioLeido = (plan: Plan) => {
+/* El precio en la moneda de quien visita (moneda/moneda.ts). Sin `e`, en
+   soles: es lo que pinta el servidor y lo que leen los metadatos. */
+export const precioLeido = (plan: Plan, e: Estado = PEN) => {
     const r = rango(plan);
-    return r ? `De ${miles(r.desde)} a ${miles(r.hasta)} soles` : 'Precio a medida';
+    return r ? rangoLeido(e, r.desde, r.hasta) : 'Precio a medida';
+};
+/** «S/ 900 – 1,200», «$ 420.000 – 560.000» o «Se cotiza» */
+export const precioTexto = (plan: Plan, e: Estado = PEN) => {
+    const r = rango(plan);
+    return r ? `${e.m.simbolo} ${cifra(e, r.desde)} – ${cifra(e, r.hasta)}` : plan.precio;
 };
 export function entregaLeida(plan: Plan) {
     const e = plan.entrega.replace(' – ', ' a ');
@@ -459,14 +467,15 @@ export function entregaLeida(plan: Plan) {
 const minuscula = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /* ---------------------------------------------------------------- mensajes */
-export function mensajePlan(d: Detalle, extras: string[] = []) {
-    const precio = d.plan.aMedida ? '' : ` (${d.plan.precio})`;
+export function mensajePlan(d: Detalle, extras: string[] = [], e: Estado = PEN) {
+    const r = rango(d.plan);
+    const precio = d.plan.aMedida || !r ? '' : ` (${rangoMensaje(e, r.desde, r.hasta)})`;
     const lineas = [`${SALUDO} Vi el plan ${d.titulo}${precio} y quiero ${minuscula(d.plan.cta)}.`];
     if (extras.length) lineas.push('También me interesa:', ...extras.map((e) => `· ${nombreExtra(d, e)}`));
     lineas.push(d.plan.aMedida ? 'Hoy trabajamos así: ' : 'Mi negocio es: ');
     return lineas.join('\n');
 }
-export const wspPlan = (d: Detalle, extras: string[] = []) => whatsapp(mensajePlan(d, extras));
+export const wspPlan = (d: Detalle, extras: string[] = [], e: Estado = PEN) => whatsapp(mensajePlan(d, extras, e));
 export const MSJ_AYUDA = `${SALUDO} Vi sus precios y no sé qué plan me conviene. Mi negocio es: `;
 export const WSP_AYUDA = whatsapp(MSJ_AYUDA);
 

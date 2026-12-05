@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom';
 import { anclar } from './anclar';
 import { Boton } from './Boton';
 import { SERVICIOS, whatsapp } from './datos';
+import { PrecioDesde } from './moneda/Precios';
 import './servicios.css';
 
 /* Las escenas (su JS y su CSS, que incluye el del FAQ del escritorio) se
@@ -123,7 +124,11 @@ export function Servicios({ variante, tema = 'oscuro', inicial = null }: Props) 
                                     {s.corto}
                                 </span>
                                 <span className="m-srv-nombre">{s.nombre}</span>
-                                <span className="m-srv-precio-mini">{s.precio}</span>
+                                {typeof s.precio === 'number' ? (
+                                    <PrecioDesde soles={s.precio} className="m-srv-precio-mini" />
+                                ) : (
+                                    <span className="m-srv-precio-mini">{s.precio}</span>
+                                )}
                                 <span className="m-srv-mas" aria-hidden="true">
                                     <i />
                                     <i />
@@ -157,7 +162,11 @@ export function Servicios({ variante, tema = 'oscuro', inicial = null }: Props) 
                                     ))}
                                 </ul>
                                 <div className="m-srv-pie">
-                                    <span className="m-srv-precio">{s.precio}</span>
+                                    {typeof s.precio === 'number' ? (
+                                        <PrecioDesde soles={s.precio} dolares className="m-srv-precio" />
+                                    ) : (
+                                        <span className="m-srv-precio">{s.precio}</span>
+                                    )}
                                     <Boton
                                         href={whatsapp(`Hola Atlas 👋 Quiero cotizar: ${s.nombre}.`)}
                                         variante={tema === 'claro' && variante === 'filas' ? 'tinta' : 'rojo'}

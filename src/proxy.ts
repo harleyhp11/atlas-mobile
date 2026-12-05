@@ -36,7 +36,24 @@ import { PLANES_RENOMBRADOS, PLANES_RETIRADOS, rutaMovil } from '@/lib/vista';
 const UA_MOVIL = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i;
 const PLAN = /^\/servicios\/[^/]+$/;
 
+/* El pais de quien visita, para los precios en su moneda (components/movil/
+   moneda): Vercel y Cloudflare lo mandan en una cabecera. Se guarda un dia
+   en la cookie atlas-pais, que lee el navegador. Sin cabecera (en local u
+   otro hosting) no se pone nada y el navegador usa su zona horaria. */
+function conPais(request: NextRequest, res: NextResponse) {
+    const pais = (request.headers.get('x-vercel-ip-country') || request.headers.get('cf-ipcountry') || '').toUpperCase();
+    // «XX» (desconocido) y «T1» (Tor) no son paises
+    if (/^[A-Z]{2}$/.test(pais) && pais !== 'XX' && request.cookies.get('atlas-pais')?.value !== pais) {
+        res.cookies.set('atlas-pais', pais, { path: '/', maxAge: 86400, sameSite: 'lax' });
+    }
+    return res;
+}
+
 export function proxy(request: NextRequest) {
+    return conPais(request, decidir(request));
+}
+
+function decidir(request: NextRequest): NextResponse {
     const ruta = request.nextUrl.pathname;
     // un plan que ya no existe (Tienda online, Landing page): a todos los planes
     if (PLANES_RETIRADOS.some((s) => ruta === `/servicios/${s}`)) {

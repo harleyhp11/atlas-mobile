@@ -129,7 +129,8 @@ export type Servicio = {
     corto: string;
     texto: string;
     chips: string[];
-    precio: string;
+    /** el «desde» en soles (se muestra en la moneda de quien visita) o un texto: «Se cotiza» */
+    precio: number | string;
     escena: EscenaServicio;
 };
 
@@ -144,7 +145,7 @@ export const SERVICIOS: Servicio[] = [
         // [CONFIRMAR copy con Harley]
         texto: 'Un asistente que responde tu WhatsApp al instante, de día y de noche: toma pedidos, agenda citas y hace por ti el trabajo repetitivo.',
         chips: ['WhatsApp 24/7', 'Pedidos y citas', 'Integraciones', 'Reportes automáticos'],
-        precio: 'Desde S/ 900',
+        precio: 900,
         escena: 'flujo',
     },
     {
@@ -153,7 +154,7 @@ export const SERVICIOS: Servicio[] = [
         corto: 'Menús',
         texto: 'Deja de mandar fotos sueltas y listas de precios por chat. Tus clientes abren tu carta con un QR y te escriben con el pedido ya armado.',
         chips: ['Carta con fotos', 'Código QR', 'Pedido por WhatsApp', 'Lo editas tú'],
-        precio: 'Desde S/ 600',
+        precio: 600,
         escena: 'catalogo',
     },
     {
@@ -162,7 +163,7 @@ export const SERVICIOS: Servicio[] = [
         corto: 'Web',
         texto: 'Páginas rápidas, con animaciones fluidas y una estructura pensada para que cada visita termine en contacto.',
         chips: ['5 a 7 páginas', 'Lista para Google', 'Correo con tu dominio', 'Animaciones'],
-        precio: 'Desde S/ 900',
+        precio: 900,
         escena: 'navegador',
     },
     {

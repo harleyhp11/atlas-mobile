@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { Boton } from '../Boton';
-import { CHIPS_CONFIANZA } from '../datos';
+import { CHIPS_CONFIANZA, PRECIO_ENTRADA } from '../datos';
 import { Llave, Reloj, Salvavidas, WhatsApp } from '../iconos';
 import { BENJAMIN, HARLEY } from '../nosotros/equipo';
 import { Titular } from '../Titular';
+import { monto } from '../moneda/moneda';
+import { NotaPrecios } from '../moneda/Precios';
+import { useMoneda } from '../moneda/useMoneda';
 import { ListaCheck } from './comun/ListaCheck';
 import { PrecioPlan } from './comun/PrecioPlan';
 import { TarjetaPlan } from './comun/TarjetaPlan';
@@ -266,6 +269,7 @@ function Comparador({ pestana, setPestana }: { pestana: number; setPestana: (i: 
 
 function Panel({ d, activo }: { d: Detalle; activo: boolean }) {
     const { plan } = d;
+    const moneda = useMoneda();
     return (
         <div role="tabpanel" id={`cmp-panel-${d.slug}`} aria-labelledby={`cmp-tab-${d.slug}`} className="pre-pl-panel" data-activo={activo} inert={!activo}>
             <p className="pre-pl-panel-n">
@@ -286,7 +290,7 @@ function Panel({ d, activo }: { d: Detalle; activo: boolean }) {
                 <Boton href={`/servicios/${d.slug}`} variante="claro">
                     Ver el plan completo<span className="sr-only">: {d.titulo}</span>
                 </Boton>
-                <a className="pre-pl-panel-wsp" href={wspPlan(d)} target="_blank" rel="noopener noreferrer">
+                <a className="pre-pl-panel-wsp" href={wspPlan(d, [], moneda)} target="_blank" rel="noopener noreferrer">
                     <WhatsApp />
                     {plan.cta}
                     <span className="sr-only"> (abre WhatsApp)</span>
@@ -410,14 +414,8 @@ function Ayuda() {
                     </div>
                 </div>
 
-                <ul className="m-chips pre-pl-confianza">
-                    {CHIPS_CONFIANZA.map((c) => (
-                        <li key={c} className="m-chip">
-                            {c}
-                        </li>
-                    ))}
-                </ul>
-                <p className="pre-pl-legal">{NOTA_LEGAL}</p>
+                <Confianza />
+                <NotaPrecios base={NOTA_LEGAL} className="pre-pl-legal" />
             </div>
 
             {/* el final de la pagina, en vez del negro liso: las ondas en los
@@ -426,5 +424,25 @@ function Ayuda() {
                 <FondoOndas />
             </div>
         </section>
+    );
+}
+
+/* Los chips del final; el «Desde …» va en la moneda de quien visita */
+function Confianza() {
+    const moneda = useMoneda();
+    return (
+        <ul className="m-chips pre-pl-confianza">
+            {CHIPS_CONFIANZA.map((c, k) =>
+                k === CHIPS_CONFIANZA.length - 1 ? (
+                    <li key="desde" className="m-chip" data-precio="">
+                        Desde {monto(moneda, PRECIO_ENTRADA)}
+                    </li>
+                ) : (
+                    <li key={c} className="m-chip">
+                        {c}
+                    </li>
+                )
+            )}
+        </ul>
     );
 }

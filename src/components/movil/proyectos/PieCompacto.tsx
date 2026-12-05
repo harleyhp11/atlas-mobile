@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { PRECIO_ENTRADA, WHATSAPP } from '../datos';
+import { valor } from '../moneda/moneda';
+import { useMoneda } from '../moneda/useMoneda';
 import { Flecha, SimboloAtlas } from '../iconos';
 
 /* El pie de las paginas de proyectos: una billetera.
@@ -35,6 +37,11 @@ export function PieCompacto({ soloNav = false }: { soloNav?: boolean } = {}) {
     const escena = useRef<HTMLDivElement>(null);
     const monto = useRef<HTMLSpanElement>(null);
     const [abierta, setAbierta] = useState(false);
+    // el monto va en la moneda de quien visita (moneda/moneda.ts)
+    const moneda = useMoneda();
+    const fin = valor(moneda, PRECIO_ENTRADA);
+    const numero = new Intl.NumberFormat(moneda.m.locale, { maximumFractionDigits: 0, useGrouping: 'always' } as Intl.NumberFormatOptions);
+    const decimal = new Intl.NumberFormat(moneda.m.locale).formatToParts(1.1).find((p) => p.type === 'decimal')?.value ?? '.';
     const tocada = useRef(false);
 
     // se abre sola al entrar en pantalla, y se guarda al irse (si nadie la toco)
@@ -57,19 +64,19 @@ export function PieCompacto({ soloNav = false }: { soloNav?: boolean } = {}) {
         if (!el) return;
         const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!abierta || reducido) {
-            el.textContent = String(PRECIO_ENTRADA);
+            el.textContent = numero.format(fin);
             return;
         }
         let raf = 0;
         const t0 = performance.now();
         const paso = (t: number) => {
             const p = Math.min(1, (t - t0) / 1100);
-            el.textContent = String(Math.round(PRECIO_ENTRADA * (1 - (1 - p) ** 4)));
+            el.textContent = numero.format(Math.round(fin * (1 - (1 - p) ** 4)));
             if (p < 1) raf = requestAnimationFrame(paso);
         };
         raf = requestAnimationFrame(paso);
         return () => cancelAnimationFrame(raf);
-    }, [abierta]);
+    }, [abierta, fin, moneda]);
 
     return (
         <footer className="pry-pie" data-tono="oscuro">
@@ -121,8 +128,15 @@ export function PieCompacto({ soloNav = false }: { soloNav?: boolean } = {}) {
                                 <span className="pry-bill-costura" aria-hidden="true" />
                                 <span className="pry-bill-label">Tu web, desde</span>
                                 <span className="pry-bill-monto">
-                                    S/ <span ref={monto}>{PRECIO_ENTRADA}</span>
-                                    <small>.00</small>
+                                    {/* «$ 280.000,00» no entra al tamaño de «S/ 600.00»: se achica */}
+                                    <span data-precio="" style={fin >= 1e6 ? { fontSize: '0.62em' } : fin >= 1e5 ? { fontSize: '0.78em' } : undefined}>
+                                        {moneda.m.simbolo}{' '}
+                                        {/* key: el contador reescribe el texto; al cambiar de moneda se monta de nuevo */}
+                                        <span key={moneda.m.codigo} ref={monto}>
+                                            {numero.format(fin)}
+                                        </span>
+                                        <small>{decimal}00</small>
+                                    </span>
                                 </span>
                                 <span className="pry-bill-pista m-mono">{abierta ? 'Toca una tarjeta · o el bolsillo para guardarlas' : 'Toca el bolsillo para sacarlas'}</span>
                             </button>

@@ -4,6 +4,7 @@ import { useRef, type CSSProperties } from 'react';
 import { Boton } from '../../Boton';
 import { Mas } from '../../iconos';
 import { Titular } from '../../Titular';
+import { useMoneda } from '../../moneda/useMoneda';
 import { LEYENDA_TIPO, mensajePlan, nombreExtra, tipoDe, wspPlan, type Detalle } from '../planes';
 import { useExtras } from './Pedido';
 
@@ -29,13 +30,14 @@ const extrasLeidos = (n: number) => (n === 1 ? '1 extra marcado' : `${n} extras 
 
 // solo para mostrarlo: que «S/ 600 – 1,500» no se parta en la burbuja (el
 // mensaje que se manda sigue siendo el exacto)
-const sinCorte = (s: string) => s.replace(/S\/ /g, 'S/\u00a0').replace(/ – /g, '\u00a0–\u00a0');
+const sinCorte = (s: string) => s.replace(/(S\/|\b[A-Z]{3}) (?=\d)/g, '$1\u00a0').replace(/ – /g, '\u00a0–\u00a0');
 
 export function Empezar({ d }: { d: Detalle }) {
     const { plan } = d;
     const { extras, alternar, quitar } = useExtras();
     const sumaste = useRef<HTMLDivElement>(null);
-    const mensaje = mensajePlan(d, extras);
+    const moneda = useMoneda();
+    const mensaje = mensajePlan(d, extras, moneda);
 
     // al quitar un chip con su ×, el foco pasa al chip vecino (o, si no queda
     // ninguno y «Sumaste» se esconde, a «Tu mensaje»), no se pierde en el <body>
@@ -122,7 +124,7 @@ export function Empezar({ d }: { d: Detalle }) {
                         </p>
                     </div>
 
-                    <Boton href={wspPlan(d, extras)} externo tinta className="pre-dt-ped-btn">
+                    <Boton href={wspPlan(d, extras, moneda)} externo tinta className="pre-dt-ped-btn">
                         Enviar por WhatsApp
                     </Boton>
                 </div>

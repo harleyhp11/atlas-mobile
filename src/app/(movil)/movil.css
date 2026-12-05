@@ -1108,3 +1108,11 @@ ol {
         animation: none !important;
     }
 }
+
+/* Precios en otra moneda (components/movil/moneda): mientras llegan las
+   tasas del dia, los precios no se ven. Asi no aparece «S/ 900» y un
+   instante despues «$ 420.000». La marca la pone el script del <head> y la
+   quita useMoneda.ts (o el propio script a los 2,5 s si algo falla). */
+html[data-moneda-espera] [data-precio] {
+    visibility: hidden;
+}

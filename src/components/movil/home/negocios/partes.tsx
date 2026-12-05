@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode, Ref } from 'react';
 import { Flecha } from '../../iconos';
+import { PrecioDesde } from '../../moneda/Precios';
 import { ESCENARIOS, cifra, miniatura, type Escenario } from './escenarios';
 
 /* Piezas sin Motion, compartidas por el comparador animado y por su
@@ -88,7 +89,11 @@ export function Info({ activo }: { activo: number }) {
                             <span>
                                 {e.rubro} · {e.servicio}
                             </span>
-                            <span className="h-neg-art-precio">{e.precio}</span>
+                            {typeof e.precio === 'number' ? (
+                                <PrecioDesde soles={e.precio} className="h-neg-art-precio" />
+                            ) : (
+                                <span className="h-neg-art-precio">{e.precio}</span>
+                            )}
                         </p>
                         <h3 className="h-neg-art-t" style={{ '--i': 1 } as CSSProperties}>
                             {e.titular}

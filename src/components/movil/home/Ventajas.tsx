@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { Ceja } from '../Ceja';
 import { PRECIO_ENTRADA } from '../datos';
+import { CifraEntrada } from '../moneda/Precios';
 import { Estrella } from '../iconos';
 import { Titular } from '../Titular';
 import './ventajas.css';
@@ -38,7 +39,7 @@ export function Ventajas() {
                 <div className="h-bt h-bt--blanca" data-rv style={{ '--d': '0.1s' } as CSSProperties}>
                     <span className="h-bt-lbl">Desde</span>
                     <strong>
-                        S/ <span data-cuenta={PRECIO_ENTRADA}>{PRECIO_ENTRADA}</span>
+                        <CifraEntrada soles={PRECIO_ENTRADA} />
                     </strong>
                     <span className="h-bt-txt">Precio cerrado por escrito antes de empezar.</span>
                 </div>

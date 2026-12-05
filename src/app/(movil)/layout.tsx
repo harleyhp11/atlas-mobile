@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Alex_Brush, Funnel_Display, Funnel_Sans, Geist_Mono } from 'next/font/google';
 import { DESCRIPCION, DOMINIO, ICONOS, IMAGEN_OG, TITULO } from '@/lib/metadatos';
 import { scriptVista } from '@/lib/vista';
+import { SCRIPT_MONEDA } from '@/components/movil/moneda/moneda';
 
 import './movil.css';
 
@@ -69,7 +70,8 @@ export default function MovilLayout({ children }: { children: React.ReactNode })
             suppressHydrationWarning
         >
             <head>
-                <script dangerouslySetInnerHTML={{ __html: scriptVista('movil') + SCRIPT_JS }} />
+                {/* SCRIPT_MONEDA: esconde los precios hasta tenerlos en la moneda de quien visita */}
+                <script dangerouslySetInnerHTML={{ __html: scriptVista('movil') + SCRIPT_JS + SCRIPT_MONEDA }} />
             </head>
             <body>{children}</body>
         </html>

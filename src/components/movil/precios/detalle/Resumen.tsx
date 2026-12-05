@@ -1,7 +1,11 @@
+'use client';
+
 import type { CSSProperties } from 'react';
 import { Boton } from '../../Boton';
+import { monto, rangoLeido } from '../../moneda/moneda';
+import { useMoneda } from '../../moneda/useMoneda';
 import { PrecioPlan } from '../comun/PrecioPlan';
-import { GARANTIAS, rango, soles, wspPlan, type Detalle } from '../planes';
+import { GARANTIAS, rango, wspPlan, type Detalle } from '../planes';
 import { FondoResumen } from './FondoResumen';
 import './resumen.css';
 
@@ -59,6 +63,9 @@ const BURBUJAS = [
 export function Resumen({ d }: { d: Detalle }) {
     const { plan } = d;
     const r = rango(plan);
+    // cliente solo por la moneda: el precio, la leyenda y el mensaje van en
+    // la de quien visita (moneda/moneda.ts)
+    const moneda = useMoneda();
     return (
         <section className="pre-dt-res" data-tono="oscuro" aria-label="Resumen del plan" data-rv data-loop style={{ '--d': '.25s' } as CSSProperties}>
             <FondoResumen />
@@ -70,7 +77,7 @@ export function Resumen({ d }: { d: Detalle }) {
             <PrecioPlan plan={plan} tam="m" className="pre-dt-res-precio" />
 
             {r && d.ejes ? (
-                <div className="pre-dt-ds" role="img" aria-label={`De ${soles(r.desde)} a ${soles(r.hasta)}: ${plan.precioNota.toLowerCase()}`}>
+                <div className="pre-dt-ds" role="img" aria-label={`${rangoLeido(moneda, r.desde, r.hasta)}: ${plan.precioNota.toLowerCase()}`}>
                     <div className="pre-dt-ds-ejes" aria-hidden="true">
                         <span>{d.ejes[0]}</span>
                         <span>{d.ejes[1]}</span>
@@ -117,9 +124,9 @@ export function Resumen({ d }: { d: Detalle }) {
                             ))}
                         </span>
                     </div>
-                    <p className="pre-dt-ds-ley" aria-hidden="true">
-                        <span>Desde {soles(r.desde)}</span>
-                        <span>Hasta {soles(r.hasta)}</span>
+                    <p className="pre-dt-ds-ley" aria-hidden="true" data-precio="">
+                        <span>Desde {monto(moneda, r.desde)}</span>
+                        <span>Hasta {monto(moneda, r.hasta)}</span>
                     </p>
                 </div>
             ) : (
@@ -141,7 +148,7 @@ export function Resumen({ d }: { d: Detalle }) {
             </dl>
 
             {/* el boton claro: sobre las brasas rojas, el de tinta se perdia */}
-            <Boton href={wspPlan(d)} externo variante="claro" className="pre-dt-res-btn">
+            <Boton href={wspPlan(d, [], moneda)} externo variante="claro" className="pre-dt-res-btn">
                 {plan.cta}
             </Boton>
         </section>

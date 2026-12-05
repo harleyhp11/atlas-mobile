@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { WhatsApp } from '../../iconos';
-import { precioLeido, wspPlan, type Detalle } from '../planes';
+import { useMoneda } from '../../moneda/useMoneda';
+import { precioLeido, precioTexto, wspPlan, type Detalle } from '../planes';
 import { useExtras } from './Pedido';
 import { Volver } from './Volver';
 
@@ -27,6 +28,7 @@ import { Volver } from './Volver';
 export function Dock({ d }: { d: Detalle }) {
     const { plan } = d;
     const { extras } = useExtras();
+    const moneda = useMoneda();
     const [pasado, setPasado] = useState(false);
     const [tapado, setTapado] = useState<Record<string, boolean>>({});
 
@@ -62,11 +64,13 @@ export function Dock({ d }: { d: Detalle }) {
                 <img src={d.foto.mini} width={112} height={112} alt="" loading="lazy" decoding="async" />
                 <span>
                     <b>{plan.nombre}</b>
-                    <small aria-hidden="true">{plan.precio}</small>
-                    <span className="sr-only">{precioLeido(plan)}</span>
+                    <small aria-hidden="true" data-precio="">
+                        {precioTexto(plan, moneda)}
+                    </small>
+                    <span className="sr-only">{precioLeido(plan, moneda)}</span>
                 </span>
             </span>
-            <a className="pre-dt-dock-cta" href={wspPlan(d, extras)} target="_blank" rel="noopener noreferrer">
+            <a className="pre-dt-dock-cta" href={wspPlan(d, extras, moneda)} target="_blank" rel="noopener noreferrer">
                 <WhatsApp />
                 Cotizar
                 {n > 0 && (

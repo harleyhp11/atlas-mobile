@@ -33,7 +33,8 @@ export type Escenario = {
     /** Lo que dice la pildora de la tarjeta: "Tu restaurante". */
     tuyo: string;
     servicio: string;
-    precio: string;
+    /** el «desde» en soles (se muestra en la moneda de quien visita) o un texto */
+    precio: number | string;
     metrica: {
         antes: Cifra;
         despues: Cifra;
@@ -57,7 +58,7 @@ export type Escenario = {
     linea: string;
 };
 
-const precio = (slug: string) => SERVICIOS.find((s) => s.slug === slug)?.precio ?? 'Se cotiza';
+const precio = (slug: string): number | string => SERVICIOS.find((s) => s.slug === slug)?.precio ?? 'Se cotiza';
 
 /* Curva suave (Catmull-Rom → Bezier) por siete alturas, de izquierda a
    derecha; en el viewBox, y chica = arriba. */

@@ -3,7 +3,8 @@ import { Flecha, WhatsApp } from '../../iconos';
 import { Titular } from '../../Titular';
 import { ListaCheck } from '../comun/ListaCheck';
 import { whatsapp } from '../../datos';
-import { detalle, precioLeido, WSP_AYUDA, type Detalle } from '../planes';
+import { PrecioCorto, PrecioLeido } from '../comun/PrecioTexto';
+import { detalle, WSP_AYUDA, type Detalle } from '../planes';
 
 /* D3 · «¿Es para ti?»: antes de leer lo que incluye, la persona confirma que
    esta en el plan correcto. Tres señales de que si (checks que se van
@@ -59,13 +60,16 @@ export function ParaTi({ d }: { d: Detalle }) {
                                         <span className="pre-dt-otro-q">{m.texto}</span>
                                         <small className="m-mono" aria-hidden="true">
                                             <img src={o.foto.mini} width={112} height={112} alt="" loading="lazy" decoding="async" />
-                                            {o.corto} · {o.plan.precio}
+                                            {o.corto} · <PrecioCorto plan={o.plan} />
                                         </small>
                                     </span>
                                     <span className="pre-dt-otro-ir" aria-hidden="true">
                                         <Flecha />
                                     </span>
-                                    <span className="sr-only">{` Ver ${o.titulo}: ${precioLeido(o.plan).toLowerCase()}.`}</span>
+                                    <span className="sr-only">
+                                        {` Ver ${o.titulo}: `}
+                                        <PrecioLeido plan={o.plan} minuscula />.
+                                    </span>
                                 </a>
                             </li>
                         );

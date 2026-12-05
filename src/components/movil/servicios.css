@@ -121,6 +121,9 @@
 }
 .m-srv-pie {
     display: flex;
+    /* en otra moneda el precio es mas largo («Desde ₲ 1.600.000»): si no
+       entra al lado, el boton baja (moneda/moneda.ts) */
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;

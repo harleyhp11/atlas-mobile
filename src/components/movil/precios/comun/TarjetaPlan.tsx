@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import { Flecha, Reloj } from '../../iconos';
-import { entregaLeida, FRASES, precioLeido, type Detalle } from '../planes';
+import { entregaLeida, FRASES, type Detalle } from '../planes';
 import { PrecioPlan } from './PrecioPlan';
+import { PrecioLeido } from './PrecioTexto';
 import './comun.css';
 
 /* La tarjeta de un plan (refs 30 y 33): los tiles del bento de #planes y los
@@ -105,7 +106,7 @@ export function TarjetaPlan({ d, tam, estado, revelar, retraso = 0, cuenta, tran
             </span>
             <span className="sr-only">
                 {' '}
-                {precioLeido(plan)}. {entregaLeida(plan)}.{estado === 'para' ? ' Recomendado para tu caso.' : ''} Ver el plan.
+                <PrecioLeido plan={plan} />. {entregaLeida(plan)}.{estado === 'para' ? ' Recomendado para tu caso.' : ''} Ver el plan.
             </span>
         </a>
     );

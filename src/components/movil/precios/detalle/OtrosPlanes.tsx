@@ -1,4 +1,5 @@
 import { FlechaIzq, WhatsApp } from '../../iconos';
+import { NotaPrecios } from '../../moneda/Precios';
 import { NOTA_LEGAL, PLANES, WSP_AYUDA } from '../planes';
 
 /* D10 · «¿Buscabas otra cosa?»: el final de la pagina nunca es un callejon,
@@ -33,9 +34,9 @@ export function OtrosPlanes() {
                     </span>
                     <span className="sr-only"> (abre WhatsApp)</span>
                 </a>
-                <p className="pre-dt-legal pre-dt-otros-legal" data-rv>
-                    {NOTA_LEGAL}
-                </p>
+                <div data-rv>
+                    <NotaPrecios base={NOTA_LEGAL} className="pre-dt-legal pre-dt-otros-legal" />
+                </div>
             </div>
         </section>
     );
