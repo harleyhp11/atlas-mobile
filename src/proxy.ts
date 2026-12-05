@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { PLANES_RETIRADOS, rutaMovil } from '@/lib/vista';
+import { PLANES_RENOMBRADOS, PLANES_RETIRADOS, rutaMovil } from '@/lib/vista';
 
 /* La home y los proyectos tienen dos arboles en la misma URL:
      · (sitio)/... — el escritorio de siempre, desde 1024 px;
@@ -41,6 +41,11 @@ export function proxy(request: NextRequest) {
     // un plan que ya no existe (Tienda online, Landing page): a todos los planes
     if (PLANES_RETIRADOS.some((s) => ruta === `/servicios/${s}`)) {
         return NextResponse.redirect(new URL('/servicios', request.url), 307);
+    }
+    // un plan que cambio de nombre (Web corporativa → Sitio web): a su slug nuevo
+    const nuevo = PLANES_RENOMBRADOS[ruta.replace(/^\/servicios\//, '')];
+    if (nuevo && ruta.startsWith('/servicios/')) {
+        return NextResponse.redirect(new URL(`/servicios/${nuevo}`, request.url), 308);
     }
     const destino = rutaMovil(ruta);
     if (!destino) return NextResponse.next();

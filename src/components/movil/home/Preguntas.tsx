@@ -25,7 +25,7 @@ const PREGUNTAS = [
     },
     {
         q: '¿Cuánto tarda?',
-        a: 'Landing page: 7–10 días. Web corporativa: 2–3 semanas. Software a medida: desde 4 semanas. La fecha queda fijada desde la primera reunión.',
+        a: 'Landing page: 7–10 días. Sitio web: 2–3 semanas. Software a medida: desde 4 semanas. La fecha queda fijada desde la primera reunión.',
     },
     {
         q: '¿Cómo trabajamos?',

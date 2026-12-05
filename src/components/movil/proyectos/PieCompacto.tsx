@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { WHATSAPP } from '../datos';
+import { PRECIO_ENTRADA, WHATSAPP } from '../datos';
 import { Flecha, SimboloAtlas } from '../iconos';
 
 /* El pie de las paginas de proyectos: una billetera.
@@ -10,7 +10,7 @@ import { Flecha, SimboloAtlas } from '../iconos';
    enciende en rojo, con costura). Son los accesos: escribir por WhatsApp,
    cotizar y ver los servicios. Cuando el pie entra en pantalla las
    tarjetas suben y se abren en abanico, el monto del bolsillo cuenta hasta
-   S/ 400 —el precio de entrada real— y los hologramas brillan. Tocar el
+   S/ PRECIO_ENTRADA —el precio de entrada real— y los hologramas brillan. Tocar el
    bolsillo las guarda o las vuelve a sacar. Con movimiento reducido salen
    abiertas y quietas.
 
@@ -51,20 +51,20 @@ export function PieCompacto({ soloNav = false }: { soloNav?: boolean } = {}) {
         return () => io.disconnect();
     }, []);
 
-    // el monto cuenta hasta 400 cada vez que se abre
+    // el monto cuenta hasta el precio de entrada cada vez que se abre
     useEffect(() => {
         const el = monto.current;
         if (!el) return;
         const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!abierta || reducido) {
-            el.textContent = '400';
+            el.textContent = String(PRECIO_ENTRADA);
             return;
         }
         let raf = 0;
         const t0 = performance.now();
         const paso = (t: number) => {
             const p = Math.min(1, (t - t0) / 1100);
-            el.textContent = String(Math.round(400 * (1 - (1 - p) ** 4)));
+            el.textContent = String(Math.round(PRECIO_ENTRADA * (1 - (1 - p) ** 4)));
             if (p < 1) raf = requestAnimationFrame(paso);
         };
         raf = requestAnimationFrame(paso);
@@ -121,7 +121,7 @@ export function PieCompacto({ soloNav = false }: { soloNav?: boolean } = {}) {
                                 <span className="pry-bill-costura" aria-hidden="true" />
                                 <span className="pry-bill-label">Tu web, desde</span>
                                 <span className="pry-bill-monto">
-                                    S/ <span ref={monto}>400</span>
+                                    S/ <span ref={monto}>{PRECIO_ENTRADA}</span>
                                     <small>.00</small>
                                 </span>
                                 <span className="pry-bill-pista m-mono">{abierta ? 'Toca una tarjeta · o el bolsillo para guardarlas' : 'Toca el bolsillo para sacarlas'}</span>

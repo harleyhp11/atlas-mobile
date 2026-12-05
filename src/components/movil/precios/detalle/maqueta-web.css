@@ -1,5 +1,5 @@
 /* =====================================================================
-   PRECIOS · DETALLE · la web de ejemplo de «Por dentro» (Web corporativa).
+   PRECIOS · DETALLE · la web de ejemplo de «Por dentro» (Sitio web).
    Ver MaquetaWeb.tsx. Prefijo .pre-mw-.
 
    Un reloj de 16 s (--ciclo). Tramos (en % del ciclo):
@@ -17,7 +17,7 @@
    en px.
    ===================================================================== */
 
-.pre-dt-esc-ui[data-plan='web-corporativa'] {
+.pre-dt-esc-ui[data-plan='sitio-web'] {
     height: 400px;
 }
 

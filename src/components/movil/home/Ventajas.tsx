@@ -1,11 +1,12 @@
 import type { CSSProperties } from 'react';
 import { Ceja } from '../Ceja';
+import { PRECIO_ENTRADA } from '../datos';
 import { Estrella } from '../iconos';
 import { Titular } from '../Titular';
 import './ventajas.css';
 
 /* (02) Por que Atlas — el bento de la direccion "Producto": la foto del
-   monolito, el precio desde S/ 400, la entrega en semanas con una sola
+   monolito, el precio de entrada (PRECIO_ENTRADA), la entrega en semanas con una sola
    barra roja y la respuesta en menos de 24 h con la insignia 3D. Encima, el
    titular con el marco de Figma midiendo "Puntual". El resplandor rojo
    sube desde abajo hacia las cintas. */
@@ -37,7 +38,7 @@ export function Ventajas() {
                 <div className="h-bt h-bt--blanca" data-rv style={{ '--d': '0.1s' } as CSSProperties}>
                     <span className="h-bt-lbl">Desde</span>
                     <strong>
-                        S/ <span data-cuenta="400">400</span>
+                        S/ <span data-cuenta={PRECIO_ENTRADA}>{PRECIO_ENTRADA}</span>
                     </strong>
                     <span className="h-bt-txt">Precio cerrado por escrito antes de empezar.</span>
                 </div>

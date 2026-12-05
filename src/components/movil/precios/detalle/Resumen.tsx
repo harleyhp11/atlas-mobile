@@ -17,7 +17,7 @@ import './resumen.css';
    al llegar al final). Aqui el control es el rango del plan:
      · la perilla viaja sola de un extremo al otro y deja detras el
        degradado de la marca (vino → rojo → hueso);
-     · debajo, la leyenda cambia con un desenfoque de «Desde S/ 400» a
+     · debajo, la leyenda cambia con un desenfoque de «Desde S/ …» a
        «Hasta S/ 1,200». SOLO los extremos: no hay una tabla de «tanto por
        tanto» y no se inventan cifras intermedias;
      · al llegar, un destello con anillos y burbujas, la tarjeta entera se

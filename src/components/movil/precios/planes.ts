@@ -1,6 +1,6 @@
 import { GRUPOS, LEYENDA_TIPO, NOTA_LEGAL, PLANES as PLANES_ESCRITORIO, type Plan, type TipoServicio } from '@/app/(sitio)/servicios/datos';
 import { PLANES_MOVIL } from '@/lib/vista';
-import { whatsapp, type EscenaServicio } from '../datos';
+import { PRECIO_ENTRADA, whatsapp, type EscenaServicio } from '../datos';
 import { ETAPAS, GARANTIAS } from '../nosotros/equipo';
 
 /* Los datos de /servicios en el movil: la lista (#planes) y el detalle de cada
@@ -32,9 +32,10 @@ export type { Plan, TipoServicio };
    interactivos», y se suman «Motion graphics» y «Tarjetas de fidelización».
    El escritorio NO cambia: sigue con sus cuatro planes de datos.ts.
 
-   Web corporativa y Software salen de alla tal cual. Chatbots se queda con
-   el precio y el plazo de la Tienda, y Menús con los de la Landing (Harley:
-   «mantener los rangos viejos»); Motion y Tarjetas van «Se cotiza» hasta
+   Software sale de alla tal cual; la Web corporativa tambien, pero en el
+   celular se llama «Sitio web» (pedido de Harley). Chatbots arranca en
+   S/ 900 (Harley) con el tope y el plazo de la Tienda, y Menús va con los
+   de la Landing (Harley: «mantener los rangos viejos»); Motion y Tarjetas van «Se cotiza» hasta
    que haya montos. Los textos nuevos son [CONFIRMAR copy con Harley].
 
    `aMedida` se deduce del precio (sin rango «S/ x – y» = a medida). */
@@ -46,7 +47,7 @@ const PLANES_BASE: Omit<Plan, 'numero'>[] = [
         coda: 'y automatizaciones.',
         descripcion:
             'Un asistente que responde tu WhatsApp al instante, de día y de noche. Toma pedidos, agenda citas y te pasa la conversación cuando hace falta una persona.',
-        precio: TIENDA.precio,
+        precio: 'S/ 900 – 1,200', // Harley: «desde 900»; el tope es el de la Tienda [CONFIRMAR con Harley]
         precioNota: 'Depende de cuántas tareas automatice.',
         entrega: TIENDA.entrega,
         incluye: [
@@ -73,7 +74,7 @@ const PLANES_BASE: Omit<Plan, 'numero'>[] = [
         ],
         cta: 'Empezar mi menú',
     },
-    WEB,
+    { ...WEB, nombre: 'Sitio web', coda: 'completo.' },
     {
         nombre: 'Motion graphics',
         coda: 'para tus redes.',
@@ -117,7 +118,7 @@ export const PLANES: Plan[] = PLANES_BASE.map((p, k) => ({
 export type SlugPlan =
     | 'chatbots'
     | 'menus-digitales'
-    | 'web-corporativa'
+    | 'sitio-web'
     | 'motion-graphics'
     | 'tarjetas-de-fidelizacion'
     | 'software-a-medida';
@@ -272,11 +273,11 @@ export const DETALLES: Detalle[] = [
         pedido: 'menú',
     },
     {
-        slug: 'web-corporativa',
+        slug: 'sitio-web',
         plan: PLANES[2],
         i: 2,
         corto: 'Web',
-        titulo: 'Web corporativa',
+        titulo: 'Sitio web',
         material: 'grafito',
         fondo: { src: '/assets/movil/precios/fondos/web.webp', pos: '35% 50%' },
         foto: { src: '/assets/movil/negocios/inmobiliaria.webp', mini: '/assets/movil/negocios/inmobiliaria-mini.webp', w: 800, h: 1000, pos: '50% 30%' },
@@ -326,7 +327,7 @@ export const DETALLES: Detalle[] = [
             'Quieres explicar lo que haces en pocos segundos.',
         ],
         mejorOtro: [
-            { texto: '¿Necesitas una web a donde llevar a la gente?', a: 'web-corporativa' },
+            { texto: '¿Necesitas una web a donde llevar a la gente?', a: 'sitio-web' },
             { texto: '¿Quieres responder al instante a quien te escribe?', a: 'chatbots' },
         ],
         incluye: [
@@ -398,7 +399,7 @@ export const DETALLES: Detalle[] = [
         ],
         mejorOtro: [
             { texto: '¿Solo quieres responder y agendar por WhatsApp?', a: 'chatbots' },
-            { texto: '¿Solo necesitas que te encuentren en Google?', a: 'web-corporativa' },
+            { texto: '¿Solo necesitas que te encuentren en Google?', a: 'sitio-web' },
         ],
         incluye: [
             { icono: 'documento', explica: 'Antes de programar, dejamos por escrito qué se construye.' },
@@ -475,7 +476,7 @@ export const NECESIDADES: { id: SlugPlan | 'todos' | 'ayuda'; label: string }[] 
     { id: 'todos', label: 'Ver todos' },
     { id: 'chatbots', label: 'Pierdo ventas de noche' },
     { id: 'menus-digitales', label: 'Tengo carta o menú' },
-    { id: 'web-corporativa', label: 'Quiero aparecer en Google' },
+    { id: 'sitio-web', label: 'Quiero aparecer en Google' },
     { id: 'motion-graphics', label: 'Quiero videos para redes' },
     { id: 'tarjetas-de-fidelizacion', label: 'Quiero que vuelvan' },
     { id: 'software-a-medida', label: 'Necesito un sistema' },
@@ -503,4 +504,6 @@ if (process.env.NODE_ENV !== 'production') {
             if (!tipoDe(e)) throw new Error(`planes.ts: "${e}" no esta en GRUPOS`);
         });
     });
+    const minimo = Math.min(...PLANES.map((p) => rango(p)?.desde ?? Infinity));
+    if (minimo !== PRECIO_ENTRADA) throw new Error(`planes.ts: el plan mas barato arranca en ${minimo}, pero PRECIO_ENTRADA dice ${PRECIO_ENTRADA} (datos.ts)`);
 }

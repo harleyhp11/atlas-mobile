@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import './maqueta-web.css';
 
-/* «Por dentro» de la Web corporativa: una web completa de verdad, en un
+/* «Por dentro» del Sitio web: una web completa de verdad, en un
    navegador, recorrida de punta a punta (pedido de Harley: que se aprecie la
    web entera, con un diseño claro y llamativo, y no la escena generica).
    Bucle de 16 s, contado en el orden en que la vive un cliente:

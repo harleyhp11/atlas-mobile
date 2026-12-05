@@ -101,7 +101,7 @@ export const ESCENARIOS: Escenario[] = [
         rubro: 'Turismo',
         tuyo: 'Tu agencia de turismo',
         servicio: 'Web con reservas',
-        precio: precio('web-corporativa'),
+        precio: precio('sitio-web'),
         metrica: { antes: { n: 10, u: 'h' }, despues: { n: 24, u: 'h' }, que: 'al día vendiendo tours', chip: '10 h → 24 h' },
         antes: { estado: 'Te escribieron de Madrid · sin respuesta', resumen: 'Son las 3:12 a. m. en Lima: la agencia está cerrada mientras en Madrid y Tokio es de día.' },
         despues: { resumen: 'La web toma reservas en español e inglés a cualquier hora: Machu Picchu, 2 personas, confirmada a las 3:12 a. m.' },

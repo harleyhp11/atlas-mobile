@@ -27,12 +27,18 @@ export const H1_ESTABLE = 'Atlas: webs, apps, software e IA para negocios que qu
 export const SUBTITULO =
     'Diseñamos y desarrollamos webs, chatbots, sistemas a medida y automatizaciones para negocios que quieren crecer.';
 
-export const CHIPS_CONFIANZA = ['Precio cerrado por escrito', 'Respuesta en menos de 24 h', 'Desde S/ 400'];
+/* El precio de entrada de Atlas en el celular: el «desde» del plan mas
+   barato de /servicios (hoy Menús digitales, S/ 600 – 1,500; Chatbots pasó
+   a S/ 900). Lo usan el bento de la home, el pie de Proyectos y los chips
+   de /servicios; planes.ts avisa en desarrollo si deja de coincidir. */
+export const PRECIO_ENTRADA = 600;
+
+export const CHIPS_CONFIANZA = ['Precio cerrado por escrito', 'Respuesta en menos de 24 h', `Desde S/ ${PRECIO_ENTRADA}`];
 
 export const CINTA_SERVICIOS = [
     'Chatbots',
     'Menús digitales',
-    'Webs corporativas',
+    'Sitios web',
     'Motion graphics',
     'Tarjetas de fidelización',
     'Software a medida',
@@ -138,7 +144,7 @@ export const SERVICIOS: Servicio[] = [
         // [CONFIRMAR copy con Harley]
         texto: 'Un asistente que responde tu WhatsApp al instante, de día y de noche: toma pedidos, agenda citas y hace por ti el trabajo repetitivo.',
         chips: ['WhatsApp 24/7', 'Pedidos y citas', 'Integraciones', 'Reportes automáticos'],
-        precio: 'Desde S/ 400',
+        precio: 'Desde S/ 900',
         escena: 'flujo',
     },
     {
@@ -151,8 +157,8 @@ export const SERVICIOS: Servicio[] = [
         escena: 'catalogo',
     },
     {
-        slug: 'web-corporativa',
-        nombre: 'Web corporativa',
+        slug: 'sitio-web',
+        nombre: 'Sitio web',
         corto: 'Web',
         texto: 'Páginas rápidas, con animaciones fluidas y una estructura pensada para que cada visita termine en contacto.',
         chips: ['5 a 7 páginas', 'Lista para Google', 'Correo con tu dominio', 'Animaciones'],
